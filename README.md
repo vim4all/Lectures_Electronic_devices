@@ -19,6 +19,15 @@
 
 ---
 
+> [!NOTE]
+> **🇬🇧 In English: Electronic Devices and Microelectronics.** 13 interactive lectures and 4 lab works on semiconductor devices, in Jupyter notebooks, taught in Ukrainian at Chernihiv Polytechnic National University by Bohdan Pakhaliuk, PhD.
+>
+> **Topics:** semiconductor physics, the p-n junction, diodes and Zener diodes, bipolar transistors, JFETs and MOSFETs, power MOSFETs and IGBTs, thyristors, optoelectronic devices, CCDs, thermistors and varistors.
+>
+> **Inside:** band diagrams and device models, schematics drawn with SchemDraw, interactive plots, SPICE simulation of real parts (1N4148, 2N3904, BF245B, 2N7000, IRF540, IGBT) in PySpice + ngspice, lab works done by SPICE simulation, and a Ukrainian–English glossary of terms.
+>
+> Open any notebook in your browser with the **Binder** or **Colab** badge above (nothing to install), or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_Electronic_devices/releases/latest). The notebooks are free to reuse under [CC BY 4.0](LICENSE).
+
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
 
 **Дисципліна:** Електронні прилади та мікроелектроніка (13 лекцій, 4 лабораторні роботи)

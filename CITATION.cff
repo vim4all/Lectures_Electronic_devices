@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: software
+title: "Електронні прилади та мікроелектроніка (Electronic Devices and Microelectronics)"
+abstract: "13 interactive lectures and 4 lab works on semiconductor devices, in Jupyter notebooks, in Ukrainian. Topics: semiconductor physics, the p-n junction, diodes and Zener diodes, bipolar transistors, JFETs and MOSFETs, power MOSFETs and IGBTs, thyristors, optoelectronic devices, CCDs, thermistors and varistors."
+authors:
+  - family-names: Pakhaliuk
+    given-names: Bohdan
+    orcid: "https://orcid.org/0000-0002-2303-5084"
+    affiliation: "Chernihiv Polytechnic National University"
+version: v1.0.0
+date-released: "2026-10-11"
+license: CC-BY-4.0
+repository-code: "https://github.com/vim4all/Lectures_Electronic_devices"
+keywords:
+  - "electronic devices"
+  - "semiconductors"
+  - "diodes"
+  - "transistors"
+  - "MOSFET"
+  - "IGBT"
+  - "SPICE"
+  - "Jupyter"
+  - "PySpice"
+  - "Ukrainian"
