@@ -81,7 +81,7 @@ flowchart LR
     end
     subgraph P4["Інші прилади"]
         direction TB
-        L11["11 Тиристори"] --> L12["12 Оптоелектроніка"] --> L13["13 ПЗЗ, термо-, варістори"]
+        L11["11 Тиристори"] --> L12["12 Оптоелектроніка"] --> L13["13 ПЗЗ, термо-, варистори"]
     end
     P1 --> P2 --> P3 --> P4
 ```
@@ -121,7 +121,7 @@ flowchart LR
 |:---:|---|---|:---:|:---:|
 | **11** | [Тиристорні прилади](Лекція_11_Тиристорні_прилади.ipynb) | p-n-p-n структура, диністор, тиристор, симістор, керовані випрямлячі, ввімкнення та вимкнення | [▶️](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD?labpath=%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_11_%D0%A2%D0%B8%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%BD%D1%96_%D0%BF%D1%80%D0%B8%D0%BB%D0%B0%D0%B4%D0%B8.ipynb) | [▶️](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices/blob/main/%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_11_%D0%A2%D0%B8%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%BD%D1%96_%D0%BF%D1%80%D0%B8%D0%BB%D0%B0%D0%B4%D0%B8.ipynb) |
 | **12** | [Оптоелектронні прилади](Лекція_12_Оптоелектронні_прилади.ipynb) | фоторезистори, фотодіоди, сонячні елементи, світлодіоди, оптрони | [▶️](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD?labpath=%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_12_%D0%9E%D0%BF%D1%82%D0%BE%D0%B5%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%96_%D0%BF%D1%80%D0%B8%D0%BB%D0%B0%D0%B4%D0%B8.ipynb) | [▶️](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices/blob/main/%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_12_%D0%9E%D0%BF%D1%82%D0%BE%D0%B5%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%96_%D0%BF%D1%80%D0%B8%D0%BB%D0%B0%D0%B4%D0%B8.ipynb) |
-| **13** | [Прилади із зарядовим зв'язком, терморезистори та варістори](Лекція_13_ПЗЗ_терморезистори_варістори.ipynb) | прилади із зарядовим зв'язком, терморезистори (NTC, PTC), варістори і захист від перенапруг | [▶️](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD?labpath=%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_13_%D0%9F%D0%97%D0%97_%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8_%D0%B2%D0%B0%D1%80%D1%96%D1%81%D1%82%D0%BE%D1%80%D0%B8.ipynb) | [▶️](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices/blob/main/%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_13_%D0%9F%D0%97%D0%97_%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8_%D0%B2%D0%B0%D1%80%D1%96%D1%81%D1%82%D0%BE%D1%80%D0%B8.ipynb) |
+| **13** | [Прилади із зарядовим зв'язком, терморезистори та варистори](Лекція_13_ПЗЗ_терморезистори_варистори.ipynb) | прилади із зарядовим зв'язком, терморезистори (NTC, PTC), варистори і захист від перенапруг | [▶️](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD?labpath=%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_13_%D0%9F%D0%97%D0%97_%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8_%D0%B2%D0%B0%D1%80%D1%96%D1%81%D1%82%D0%BE%D1%80%D0%B8.ipynb) | [▶️](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices/blob/main/%D0%9B%D0%B5%D0%BA%D1%86%D1%96%D1%8F_13_%D0%9F%D0%97%D0%97_%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8_%D0%B2%D0%B0%D1%80%D1%96%D1%81%D1%82%D0%BE%D1%80%D0%B8.ipynb) |
 
 ### 🧪 Лабораторні роботи
 
@@ -187,7 +187,7 @@ flowchart LR
 | 32 | Фотодіоди, різновиди фотодіодів | Лекція 12: «Фотодіоди» |
 | 33 | Оптрони | Лекція 12: «Оптрони» |
 | 34 | Терморезистори | Лекція 13: «Терморезистори» |
-| 35 | Варістори | Лекція 13: «Варістори» |
+| 35 | Варистори | Лекція 13: «Варистори» |
 | 36 | Світлодіоди | Лекція 12: «Світлодіоди»; Лаб. 1 |
 
 </details>

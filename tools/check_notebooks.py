@@ -1,7 +1,7 @@
-"""Check the lecture and lab notebooks.
+"""Check the lecture and lab notebooks (the same script in every course repo).
 
 1. Every internal link ``[..](#anchor)`` points to an existing ``<a class="anchor" id="anchor">``,
-   no anchor id is used twice, and every link to another notebook ``[..](Лекція_NN_….ipynb)`` or ``[..](Глосарій.md)`` points to an existing file.
+   no anchor id is used twice, and every link to another notebook or Markdown file (``[..](….ipynb)``, ``[..](….md)``) points to an existing file.
 2. (unless --no-exec) every notebook executes top to bottom without errors,
    including errors swallowed by ipywidgets.interact and shown inside the widget.
 
@@ -9,7 +9,7 @@ Usage:
     python tools/check_notebooks.py            # links + execution
     python tools/check_notebooks.py --no-exec  # links only (fast)
     python tools/check_notebooks.py --inplace  # also save executed outputs into the notebooks
-    python tools/check_notebooks.py Лекція_03  # only notebooks whose name contains the given text
+    python tools/check_notebooks.py 03 Лб1    # only notebooks whose name contains the given text
 
 Set CHECK_KERNEL=<kernel name> to execute with a kernel other than python3.
 """
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTEBOOKS = sorted(glob.glob(str(ROOT / "Лекція_*.ipynb"))) + sorted(glob.glob(str(ROOT / "Лб*.ipynb")))
+NOTEBOOKS = [p for pat in ("Тема_*.ipynb", "Лекція_*.ipynb", "Лб*.ipynb") for p in sorted(glob.glob(str(ROOT / pat)))]
 
 
 def check_links(path):
@@ -32,7 +32,7 @@ def check_links(path):
     links = set(re.findall(r"\]\(#([^)]+)\)", text))
     problems = [f"broken link #{l}" for l in sorted(links - set(anchors))]
     problems += [f"duplicate anchor #{a}" for a in sorted({a for a in anchors if anchors.count(a) > 1})]
-    problems += [f"broken link {f}" for f in sorted(set(re.findall(r"\]\(([^)#:]+\.ipynb)\)", text)))
+    problems += [f"broken link {f}" for f in sorted(set(re.findall(r"\]\(([^)#:]+\.(?:ipynb|md))\)", text)))
                  if not (ROOT / f).exists()]
     return problems
 
@@ -45,7 +45,8 @@ def execute(path, inplace):
     for attempt in range(3):   # nbclient occasionally loses the kernel reply after a widget cell — retry
         nb = nbformat.read(path, as_version=4)
         client = NotebookClient(nb, timeout=600, kernel_name=os.environ.get("CHECK_KERNEL", "python3"),
-                                resources={"metadata": {"path": str(ROOT)}}, store_widget_state=True)
+                                resources={"metadata": {"path": str(ROOT)}}, store_widget_state=True,
+                                record_timing=False)   # no per-cell timestamps in saved notebooks
         try:
             client.execute()
             break

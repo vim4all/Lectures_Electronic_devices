@@ -487,11 +487,5 @@ nb.md(r'''
 - [NumPy](https://numpy.org/doc/) / [SciPy](https://docs.scipy.org/doc/scipy/) / [Matplotlib](https://matplotlib.org/) — чисельні розрахунки та графіки
 - [ipywidgets](https://ipywidgets.readthedocs.io/) — інтерактивні елементи керування
 ''')
-nb.md(r'''
----
-
-<p style="text-align: center;">⬅️ [Лекція 9. МДН-транзистори (MOSFET)](Лекція_09_МДН-транзистори.ipynb) &nbsp;|&nbsp; [Лекція 11. Тиристорні прилади](Лекція_11_Тиристорні_прилади.ipynb) ➡️</p>
-
-*Конспект підготовлено: Пахалюк Богдан Петрович, НУ "Чернігівська політехніка"*
-''')
+nb.footer()
 nb.save()

@@ -170,7 +170,7 @@ def title_page(src, kind_label):
 {{\Large {latex_escape(short)}}}\par\vspace{{6pt}}
 {{\huge\bfseries {latex_escape(name)}}}\par\vspace{{1.4cm}}
 \begin{{minipage}}{{0.62\linewidth}}\raggedright
-\textbf{{Теми лекції:}}
+\textbf{{Питання лекції:}}
 \begin{{itemize}}
 {items}\end{{itemize}}
 \end{{minipage}}\par\vfill
@@ -268,6 +268,17 @@ def latex_cell(src):
     return new_raw_cell(src, metadata={'raw_mimetype': 'text/latex'})
 
 
+def lab_header(title):
+    """Raw LaTeX heading of a lab (labs have no title page)."""
+    return rf'''\pagestyle{{fancy}}\fancyhf{{}}
+\fancyhead[L]{{\small {COURSE}}}\fancyhead[R]{{\small Лабораторна робота}}
+\fancyfoot[C]{{\small\thepage}}
+\setcounter{{secnumdepth}}{{0}}
+\begin{{center}}{{\Large\bfseries {latex_escape(title)}}}\par\vspace{{4pt}}
+{{\small {COURSE} · {UNIVERSITY}}}\end{{center}}
+'''
+
+
 def prepare(nb):
     """Returns a copy of the notebook ready for LaTeX export."""
     nb = copy.deepcopy(nb)
@@ -277,6 +288,15 @@ def prepare(nb):
     for i, c in enumerate(nb.cells):
         src = c.source
         if c.cell_type == 'markdown':
+            if '<table style="width:100%">' in src and '<b>Мета роботи:</b>' in src:   # lab title table
+                h3 = strip_tags(re.search(r'<h3>(.*?)</h3>', src, re.S).group(1))
+                goals = '; '.join(strip_tags(g) for g in re.findall(r'<li>(.*?)</li>', src, re.S))
+                goals = goals[:1].lower() + goals[1:]
+                h3 = re.sub(r'^Лабораторна робота (\d+)\.', r'Лабораторна робота №\1.', h3)
+                cells.append(latex_cell(lab_header(h3)))
+                c.source = html_to_markdown(f'**Мета роботи:** {goals}.')
+                cells.append(c)
+                continue
             if '<table style="width:100%">' in src and '<h3>' in src:      # lecture title table
                 cells.append(latex_cell(title_page(src, 'Лекція')))
                 continue
@@ -285,17 +305,13 @@ def prepare(nb):
             if src.startswith('**Підключення бібліотек.**'):              # lecture setup: leave out
                 skip_next_code = True
                 continue
-            if '.ipynb)' in src and '<p style="text-align: center;">' in src:   # links to other notebooks
+            if '.ipynb)' in src or '](README.md)' in src:                   # footer: links to other notebooks
+                # must go before html_to_markdown, which turns every </div> into \elboxend
+                src = re.sub(r'<div align="center">.*?</div>', '', src, flags=re.S)
                 src = re.sub(r'<p style="text-align: center;">.*?</p>', '', src, flags=re.S)
             if i == 0 and src.lstrip().startswith('# '):                  # lab: first heading is the title
                 head, _, rest = src.lstrip().partition('\n')
-                cells.append(latex_cell(rf'''\pagestyle{{fancy}}\fancyhf{{}}
-\fancyhead[L]{{\small {COURSE}}}\fancyhead[R]{{\small Лабораторна робота}}
-\fancyfoot[C]{{\small\thepage}}
-\setcounter{{secnumdepth}}{{0}}
-\begin{{center}}{{\Large\bfseries {latex_escape(head[2:].strip())}}}\par\vspace{{4pt}}
-{{\small {COURSE} · {UNIVERSITY}}}\end{{center}}
-'''))
+                cells.append(latex_cell(lab_header(head[2:].strip())))
                 src = rest
             c.source = html_to_markdown(src)
         elif c.cell_type == 'code':

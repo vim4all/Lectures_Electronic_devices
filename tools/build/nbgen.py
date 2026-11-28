@@ -19,7 +19,7 @@ LECTURES = [
     ('10', 'Динаміка_ПТ_потужні_МДН_та_IGBT', 'Динамічні властивості польових транзисторів. Потужні МДН-транзистори та IGBT'),
     ('11', 'Тиристорні_прилади', 'Тиристорні прилади'),
     ('12', 'Оптоелектронні_прилади', 'Оптоелектронні прилади'),
-    ('13', 'ПЗЗ_терморезистори_варістори', 'Прилади із зарядовим зв\'язком, терморезистори та варістори'),
+    ('13', 'ПЗЗ_терморезистори_варистори', 'Прилади із зарядовим зв\'язком, терморезистори та варистори'),
 ]
 N_LECT = len(LECTURES)
 
@@ -64,11 +64,11 @@ class NB:
     <th>
         <div style="text-align: center; background-color: #f0f0f0; padding: 20px; border-radius: 10px;">
 <p style="text-align: center;"> Конспект лекцій з дисципліни: </p>
-<p style="text-align: center;"><b><h2>"Електронні прилади та мікроелектроніка"</h2></b></p>
+<p style="text-align: center;"><b><h2>«Електронні прилади та мікроелектроніка»</h2></b></p>
 <p style="text-align: center;"><b><h3>Лекція {int(self.num)}. {title(self.num)}</h3></b></p>
-<p style="text-align: center;"> Національний університет "Чернігівська політехніка"</p>
+<p style="text-align: center;"> Національний університет «Чернігівська політехніка»</p>
 <hr/>
-<p style="text-align: center;"><b>Теми лекції:</b></p>
+<p style="text-align: center;"><b>Питання лекції:</b></p>
 <ul style="text-align: left;">
 {lis}
 </ul>
@@ -228,6 +228,11 @@ class NB:
 - [NumPy](https://numpy.org/doc/) / [SciPy](https://docs.scipy.org/doc/scipy/) / [Matplotlib](https://matplotlib.org/) — чисельні розрахунки та графіки
 - [ipywidgets](https://ipywidgets.readthedocs.io/) — інтерактивні елементи керування
 ''')
+        self.footer()
+
+    def footer(self):
+        """Navigation footer. The links sit in a <div> with blank lines around them: Markdown inside a
+        <p> line is not parsed by Jupyter/GitHub and would show up as raw [..](..) text."""
         prev_ = f'{int(self.num) - 1:02d}'
         next_ = f'{int(self.num) + 1:02d}'
         parts = []
@@ -239,11 +244,15 @@ class NB:
         self.md(f'''
 ---
 
-<p style="text-align: center;">{nav}</p>
+<div align="center">
 
-<p style="text-align: center;">📖 [Глосарій термінів](Глосарій.md) &nbsp;·&nbsp; [Зміст курсу](README.md)</p>
+{nav}
 
-*Конспект підготовлено: Пахалюк Богдан Петрович, НУ "Чернігівська політехніка"*
+📖 [Глосарій термінів](Глосарій.md) &nbsp;·&nbsp; [Зміст курсу](README.md)
+
+</div>
+
+*Конспект підготовлено: Пахалюк Богдан Петрович, НУ «Чернігівська політехніка»*
 ''')
 
     # ---------- збереження / виконання ----------
@@ -266,7 +275,8 @@ def run(path):
     for attempt in range(3):          # nbclient зрідка «губить» відповідь ядра після комірки з віджетом — повторюємо
         nb = nbformat.read(path, as_version=4)
         client = NotebookClient(nb, timeout=90, kernel_name='python3',
-                                resources={'metadata': {'path': REPO}}, store_widget_state=True)
+                                resources={'metadata': {'path': REPO}}, store_widget_state=True,
+                                record_timing=False)   # no per-cell timestamps in the saved notebook
         try:
             client.execute(); break
         except CellTimeoutError:
@@ -344,6 +354,10 @@ from ipywidgets import interact, interactive, fixed, HBox, VBox, Output
 import ipywidgets as widgets
 from IPython.display import display, HTML, Markdown
 %matplotlib inline
+try:                                     # схеми й графіки — лише PNG (менший розмір зошитів)
+    get_ipython().display_formatter.formatters['image/svg+xml'].enabled = False
+except Exception:
+    pass
 
 import PySpice.Logging.Logging as Logging
 logger = Logging.setup_logging(logging_level='ERROR')

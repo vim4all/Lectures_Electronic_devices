@@ -1,13 +1,27 @@
+# Jupyter
 .ipynb_checkpoints/
+
+# Python
 __pycache__/
+*.pyc
+
+# Local scratch and assistant config - not part of the course material
 temp/
 .claude/
-*.pyc
+
+# OS cruft
 .DS_Store
+Thumbs.db
+
+# Compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py), not tracked in git
+pdf/
+*.pdf
+
+# Repo-specific local files
 *.doc
 tools/build/imgs/
 b3v33check.log
 
-# compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py)
-pdf/
-*.pdf
+# Local copies of the workflow files (the real ones live in .github/workflows/)
+/notebooks.yml
+/release-pdfs.yml
