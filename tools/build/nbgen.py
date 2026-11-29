@@ -2,6 +2,7 @@
 import os, re, json, base64, sys, textwrap
 import nbformat
 from nbformat.v4 import new_notebook, new_markdown_cell, new_code_cell
+from urllib.parse import quote
 
 SCRATCH = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(SCRATCH))          # корінь репозиторію (tools/build/ → ../..)
@@ -33,6 +34,14 @@ def fname(num):
 
 def title(num):
     return dict((n, t) for n, f, t in LECTURES)[num]
+
+
+def launch_line(name):
+    """Binder and Colab buttons that open this notebook (in the contents cell, which the PDF leaves out)."""
+    q = quote(name)
+    return ('▶️ **Запустити онлайн** (у браузері, без встановлення): '
+            f'[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD?labpath={q}) '
+            f'[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices/blob/main/{q})')
 
 
 HIDE = {"jupyter": {"source_hidden": True}, "tags": ["hide-input"]}
@@ -103,6 +112,8 @@ class NB:
 {body}
 
 > 💡 Код демонстрацій та інтерактивних графіків **згорнуто**, щоб не відволікати від матеріалу. Щоб переглянути його, натисніть на «⋯» (або на смужку ліворуч від комірки). Для роботи інтерактивних елементів виконайте всі комірки: *Run → Run All Cells*. Позначка 🔬 — інтерактивне моделювання (повзунки), ⚙️ — моделювання схеми в **PySpice/ngspice**.
+
+{launch_line(fname(self.num))}
 
 ---
 ''')
