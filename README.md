@@ -288,6 +288,17 @@ tools/regenerate_pdfs.py   експорт зошитів у PDF
 4. Neamen D. A. Semiconductor Physics and Devices: Basic Principles. — 4th ed. — McGraw-Hill, 2012.
 5. Sedra A. S., Smith K. C. Microelectronic Circuits. — 8th ed. — Oxford University Press, 2020.
 
+## 🎓 Інші курси
+
+- [Основи радіоелектроніки](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian)
+- [Схемотехніка радіотехнічних пристроїв](https://github.com/vim4all/Lectures_Schematics_of_radio_technical-devices_in_Ukrainian)
+- [MicroPython на ESP32](https://github.com/vim4all/Lectures_MicroPython_for_ESP32)
+- [Використання онлайн-інструментів на базі Python](https://github.com/vim4all/Jupyter_workshop): воркшоп з інструментів, на яких побудовано конспекти
+
+## 📄 Ліцензія
+
+Матеріали поширюються за ліцензією [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE): їх можна вільно використовувати, змінювати й поширювати з посиланням на автора.
+
 ---
 
 <div align="center">

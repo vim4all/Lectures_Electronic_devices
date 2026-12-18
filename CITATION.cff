@@ -8,8 +8,8 @@ authors:
     given-names: Bohdan
     orcid: "https://orcid.org/0000-0002-2303-5084"
     affiliation: "Chernihiv Polytechnic National University"
-version: v1.0.0
-date-released: "2026-10-11"
+version: v1.1.0
+date-released: "2026-12-18"
 license: CC-BY-4.0
 repository-code: "https://github.com/vim4all/Lectures_Electronic_devices"
 keywords:
