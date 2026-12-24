@@ -10,6 +10,14 @@ authors:
     affiliation: "Chernihiv Polytechnic National University"
 version: v1.1.0
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25606473"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25606473"
+    description: "Zenodo, all versions (resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25606474"
+    description: "Zenodo, version v1.1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/vim4all/Lectures_Electronic_devices"
 keywords:
