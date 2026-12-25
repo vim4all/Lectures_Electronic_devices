@@ -111,7 +111,8 @@ def ccd_transfer(step=0):
     for g in range(N_GATE):
         if occ[g] > 0:
             depth = levels[g]
-            ax.fill_between([g + 0.12, g + 0.88], -depth, -depth + 7*occ[g], color='#2563eb', alpha=0.75)
+            lvl = -depth + 7*occ[g]
+            ax.fill_between(x, -phi_s, lvl, where=(x > g - 0.4) & (x < g + 1.4) & (-phi_s < lvl), color='#2563eb', alpha=0.75)
     ax.annotate('вихідний\nвузол →', xy=(N_GATE, -6), fontsize=10, ha='right')
     ax.set_ylim(-11, 0.5); ax.set_xlim(0, N_GATE); ax.set_xticks([]); ax.set_ylabel('$-\\psi_s$, В (вниз — глибша яма)')
     ax.legend(fontsize=9, loc='lower left'); ax.set_title('Потенціальні ями і зарядові пакети (синім)')
@@ -206,7 +207,7 @@ def ntc_iv(delta_mW=5.0, R25_kOhm=10.0, T_amb=25):
     fig, axes = plt.subplots(1, 2, figsize=(14, 4.6))
     axes[0].plot(I*1e3, U, color='#2563eb')
     axes[0].plot(I[k]*1e3, U[k], 'ro'); axes[0].annotate(f'$U_{{max}}$ = {U[k]:.1f} В при T = {Ts[k]:.0f} °C', (I[k]*1e3, U[k]),
-                                                         xytext=(20, -10), textcoords='offset points')
+                                                         xytext=(15, 15), textcoords='offset points')
     I_lin = np.linspace(0, I[k]*0.8, 10)
     axes[0].plot(I_lin*1e3, I_lin*ntc_R(T_amb, R25_kOhm*1e3, 3950), 'k:', label='без саморозігріву: U = I·R(T$_{навк}$)')
     axes[0].set_xlabel('I, мА'); axes[0].set_ylabel('U, В'); axes[0].legend(fontsize=9)
@@ -318,7 +319,7 @@ U = np.linspace(-800, 800, 4001)
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.6))
 for alpha, col, lab in [(4, '#f59e0b', 'SiC, α = 4'), (15, '#16a34a', 'α = 15'), (30, '#2563eb', 'ZnO, α = 30'), (50, '#7c3aed', 'ZnO, α = 50')]:
     I = 1e-3*np.sign(U)*(np.abs(U)/430)**alpha
-    axes[0].plot(U, np.clip(I, -10, 10), color=col, label=lab)
+    axes[0].plot(U, I, color=col, label=lab)
     Up = np.linspace(50, 800, 500)
     axes[1].loglog(1e-3*(Up/430)**alpha, Up, color=col, label=lab)
 axes[0].set_ylim(-10, 10); axes[0].set_xlabel('U, В'); axes[0].set_ylabel('I, А'); axes[0].set_title('Симетрична ВАХ варистора, $U_{1мА}$ = 430 В')

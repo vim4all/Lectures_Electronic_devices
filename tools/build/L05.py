@@ -71,11 +71,11 @@ fig, axes = plt.subplots(1, 2, figsize=(15, 5.2), gridspec_kw=dict(width_ratios=
 ax = axes[0]
 R = lambda x, y, w, h, fc, **kw: ax.add_patch(patches.Rectangle((x, y), w, h, fc=fc, ec='k', lw=1, **kw))
 R(0, 0, 12, 1.4, '#fecaca'); ax.text(6, 0.5, 'p-підкладка', ha='center')
-R(0.8, 1.4, 10.4, 0.6, '#1e40af'); ax.text(6, 1.62, 'прихований шар $n^+$', ha='center', color='white', fontsize=9)
+R(0.8, 1.4, 10.4, 0.6, '#1e40af'); ax.text(2.5, 1.62, 'прихований шар $n^+$', ha='center', color='white', fontsize=9)
 R(0, 1.4, 0.8, 3.2, '#f87171'); R(11.2, 1.4, 0.8, 3.2, '#f87171')
 ax.text(0.4, 3.0, 'ізоляція $p^+$', rotation=90, ha='center', va='center', fontsize=8)
 ax.text(11.6, 3.0, 'ізоляція $p^+$', rotation=90, ha='center', va='center', fontsize=8)
-R(0.8, 2.0, 10.4, 2.6, '#93c5fd'); ax.text(9.0, 2.35, 'n-епітаксійний шар (колектор)', ha='center', fontsize=9)
+R(0.8, 2.0, 10.4, 2.6, '#93c5fd'); ax.text(6.6, 2.35, 'n-епітаксійний шар (колектор)', ha='center', fontsize=9)
 R(1.8, 3.1, 5.4, 1.5, '#fca5a5'); ax.text(6.4, 3.4, 'база p', ha='center', fontsize=10)
 R(2.4, 3.9, 2.6, 0.7, '#1d4ed8'); ax.text(3.7, 4.2, 'емітер $n^+$', ha='center', color='white', fontsize=9)
 R(8.8, 3.6, 1.6, 1.0, '#1d4ed8'); ax.text(9.6, 3.95, '$n^+$', ha='center', color='white', fontsize=9)
@@ -163,9 +163,9 @@ for (x0, y0), name, col in [((0.05, -1.95), 'АКТИВНИЙ\n(ЕП прямо,
     ax.add_patch(patches.Rectangle((x0, y0), 1.9, 1.9, fc=col, ec='none'))
     ax.text(x0 + 0.95, y0 + 0.95, name, ha='center', va='center', fontsize=11)
 u = np.linspace(-2, 2, 10)
-for Uce in [0, 0.2, 2, 5]:
+for Uce in [0, 0.2, 2]:
     ax.plot(u, u - Uce, ':', color='gray', lw=1)
-    if -2 < 1.95 - Uce < 2: ax.text(1.95, 1.95 - Uce + 0.05, f'$U_{{КЕ}}$ = {Uce} В', ha='right', fontsize=8, color='gray')
+    ax.text(2.03, 2 - Uce, f'$U_{{КЕ}}$ = {Uce} В', ha='left', va='center', fontsize=8, color='gray')
 ax.set_xlim(-2, 2); ax.set_ylim(-2, 2); ax.set_xlabel('$U_{БЕ}$, В'); ax.set_ylabel('$U_{БК}$, В')
 ax.set_title('Режими роботи n-p-n транзистора'); ax.grid(False)
 plt.tight_layout(); plt.show()
@@ -198,9 +198,9 @@ Ev = Ec - Eg
 fig, axes = plt.subplots(1, 2, figsize=(15, 5), gridspec_kw=dict(width_ratios=[1.2, 1]))
 ax = axes[0]
 ax.plot(x, Ec, 'k', lw=2); ax.plot(x, Ev, 'k', lw=2)
-ax.plot([0, 2.8], [U_BE]*2, 'r--', lw=1.3); ax.text(0.1, U_BE + 0.08, '$F_n$ (емітер)', color='r', fontsize=9)
-ax.plot([3.2, 5.0], [0, 0], 'r--', lw=1.3); ax.text(4.55, 0.07, '$F_p$ (база)', color='r', fontsize=9)
-ax.plot([6.0, 10], [-U_CB]*2, 'r--', lw=1.3); ax.text(8.2, -U_CB + 0.08, '$F_n$ (колектор)', color='r', fontsize=9)
+ax.plot([0, 2.8], [U_BE]*2, 'r--', lw=1.3); ax.text(0.1, U_BE - 0.32, '$F_n$ (емітер)', color='r', fontsize=9)
+ax.plot([3.2, 5.0], [0, 0], 'r--', lw=1.3); ax.text(3.95, 0.07, '$F_p$ (база)', ha='right', color='r', fontsize=9)
+ax.plot([6.0, 10], [-U_CB]*2, 'r--', lw=1.3); ax.text(8.2, -U_CB - 0.35, '$F_n$ (колектор)', color='r', fontsize=9)
 ax.annotate('', xy=(4.9, EcB + 0.05), xytext=(1.5, EcE + 0.05), arrowprops=dict(arrowstyle='->', color='#2563eb', lw=2,
             connectionstyle='arc3,rad=-0.25'))
 ax.annotate('', xy=(8.5, EcC + 0.1), xytext=(5.0, EcB + 0.05), arrowprops=dict(arrowstyle='->', color='#2563eb', lw=2,
@@ -210,7 +210,7 @@ ax.text(7.8, 0.2, 'екстракція\n(«скочування»)', color='#25
 ax.annotate('', xy=(1.8, U_BE - Eg - 0.05), xytext=(4.0, EcB - Eg - 0.05), arrowprops=dict(arrowstyle='->', color='#dc2626', lw=1.5))
 ax.text(1.0, U_BE - Eg - 0.35, 'дірки бази → емітер ($I_{еp}$, мала)', color='#dc2626', fontsize=8.5)
 ax.plot(4.1, EcB + 0.02, 'o', color='#2563eb', ms=6); ax.plot(4.1, EcB - Eg - 0.02, 'o', mfc='white', mec='#dc2626', ms=6)
-ax.annotate('рекомбінація', xy=(4.1, 0.3), xytext=(4.4, 0.45), fontsize=8.5)
+ax.annotate('рекомбінація', xy=(4.1, 0.3), xytext=(4.0, 0.45), fontsize=8.5, ha='right')
 ax.plot([4.1, 4.1], [EcB - Eg, EcB], ':', color='gray')
 for xc, lab in [(1.5, 'n$^+$ емітер'), (4.1, 'p база'), (8.0, 'n колектор')]:
     ax.text(xc, -4.2, lab, ha='center', fontsize=11)
@@ -316,6 +316,7 @@ if SCHEMDRAW_AVAILABLE:
         d.add(elm.Line().endpoints((7, 0), (7, 2.5))); d.add(elm.Line().endpoints((9.5, 0), (9.5, 2.5)))
         d.add(elm.SourceControlledI().endpoints((9.5, 2.5), (7, 2.5)).label('$\\alpha_N I_{Д.Е}$'))
         d.add(elm.Line().endpoints((9.5, 0), (10.8, 0))); d.add(elm.Dot(open=True).at((10.8, 0)).label('К', loc='right'))
+        for xx in (0.5, 3, 7, 9.5): d.add(elm.Dot().at((xx, 0)))
 ''')
 nb.md('''
 На схемі: $I_{Д.Е}$ і $I_{Д.К}$ — струми «діодів» емітерного і колекторного переходів; ромбоподібні символи — **джерела струму, керовані струмом** (стрілка показує напрямок струму). Діоди обох переходів спрямовані від бази (p) до емітера й колектора (n).
@@ -339,7 +340,7 @@ def bjt_mode(U_BE=0.68, U_BC=-3.0):
     for (x0, y0, x1, y1), col in [((0.45, -6, 0.85, 0.45), '#dcfce7'), ((0.45, 0.45, 0.85, 0.85), '#fee2e2'),
                                    ((-1, -6, 0.45, 0.45), '#e0e7ff'), ((-1, 0.45, 0.45, 0.85), '#fef9c3')]:
         ax.add_patch(patches.Rectangle((x0, y0), x1 - x0, y1 - y0, fc=col, ec='none'))
-    ax.text(0.6, -5.5, 'активний', fontsize=10); ax.text(0.6, 0.62, 'насичення', fontsize=10)
+    ax.text(0.6, -5.5, 'активний', fontsize=10); ax.text(0.47, 0.62, 'насичення', fontsize=10)
     ax.text(-0.95, -5.5, 'відсічка', fontsize=10); ax.text(-0.95, 0.62, 'інверсний', fontsize=10)
     ax.plot(U_BE, U_BC, 'ko', ms=10)
     ax.set_xlim(-1, 0.85); ax.set_ylim(-6, 0.85); ax.set_xlabel('$U_{БЕ}$, В'); ax.set_ylabel('$U_{БК}$, В')

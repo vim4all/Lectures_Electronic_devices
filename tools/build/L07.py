@@ -76,7 +76,7 @@ if SCHEMDRAW_AVAILABLE:
         d.add(elm.Line().endpoints((10, 2.5), (11.3, 2.5))); d.add(elm.Dot(open=True).at((11.3, 2.5)).label('К', loc='right'))
         d.add(elm.Line().endpoints((2.5, 0), (11.3, 0))); d.add(elm.Dot(open=True).at((11.3, 0)).label('Е', loc='right'))
         d.add(elm.Line().endpoints((0, 0), (2.5, 0))); d.add(elm.Dot(open=True).at((0, 0)).label('Е', loc='left'))
-        for xx in [4.2, 8, 10]: d.add(elm.Dot().at((xx, 0)))
+        for xx in [2.5, 4.2, 8, 10]: d.add(elm.Dot().at((xx, 0)))
         d.add(elm.Label().at((1.75, 1.25)).label('$u_\\pi$', fontsize=11))
         d.add(elm.Label().at((1.95, 2.05)).label('+', fontsize=11)); d.add(elm.Label().at((1.95, 0.4)).label('−', fontsize=11))
 ''')
@@ -260,7 +260,7 @@ def miller(Rg_kOhm=0.6):
     fig, ax = plt.subplots(figsize=(9, 4.4))
     ax.loglog(f, K, color='#7c3aed', lw=2, label='$|u_{вих}/e_г|$')
     ax.loglog(f, Kb, color='#2563eb', lw=1.5, ls='--', label='$|u_б/e_г|$ — напруга на базі')
-    ax.axvline(fh, color='gray', ls=':'); ax.text(fh*1.1, Kmid*0.3, f'$f_в$ = {fh/1e6:.2f} МГц')
+    ax.axvline(fh, color='gray', ls=':'); ax.text(fh*1.1, Kmid*0.03, f'$f_в$ = {fh/1e6:.2f} МГц')
     ax.set_xlabel('f, Гц'); ax.set_ylabel('коефіцієнт передачі'); ax.set_title(f'$R_г$ = {Rg_kOhm} кОм'); ax.legend(fontsize=9)
     ax.grid(True, which='both', alpha=0.3); ax.set_ylim(1e-3, 300)
     plt.tight_layout(); plt.show()
@@ -302,7 +302,7 @@ nb.md(f'''
 | Інтервал | Що відбувається | Від чого залежить |
 |---|---|---|
 | $t_{{зт}}$ ($t_d$) — затримка ввімкнення | заряд бар'єрних ємностей до $U_{{БЕ}} \\approx 0{{,}}6$ В | $C_{{бе}}$, $C_{{бк}}$, струм бази |
-| $t_{{нр}}$ ($t_r$) — наростання | накопичення заряду в базі, $I_к$ зростає до $I_{{к.нас}}$ | $f_T$, $I_{{б1}}$ (швидше при великому $S$) |
+| $t_{{нр}}$ ($t_r$) — наростання | накопичення заряду в базі, $I_к$ зростає до $I_{{к.нас}}$ | $f_T$, $I_{{б1}}$ (швидше при великому $N$) |
 | $t_{{р}}$ ($t_s$) — розсмоктування | після зняття сигналу виводиться **надлишковий** заряд насичення; $I_к$ ще не змінюється | $\\tau_{{н}}$ і ступінь насичення: $t_s \\approx \\tau_н\\ln\\dfrac{{I_{{б1}} + I_{{б2}}}}{{I_{{к.нас}}/\\beta + I_{{б2}}}}$ |
 | $t_{{сп}}$ ($t_f$) — спадання | виведення активного заряду, $I_к$ спадає до нуля | $f_T$, зворотний струм бази $I_{{б2}}$ |
 
@@ -353,7 +353,7 @@ def bjt_switch(Rb_kOhm=4.7, schottky=False):
     if len(k_s) and len(k_f):
         ts, tf = t[k_s[0]] - t_off0, t[k_f[0]] - t[k_s[0]]
         axes[2].axvspan(t_off0, t[k_s[0]], color='#fde68a', alpha=0.6); axes[2].axvspan(t[k_s[0]], t[k_f[0]], color='#bfdbfe', alpha=0.6)
-        axes[2].text(t_off0 + 0.01, Imax*0.4, '$t_s$', fontsize=11); axes[2].text(t[k_f[0]] + 0.02, Imax*0.6, '$t_f$', fontsize=11)
+        axes[2].text((t_off0 + t[k_s[0]])/2, Imax*1e3*0.4, '$t_s$', fontsize=11, ha='center'); axes[2].text(t[k_f[0]] + 0.02, Imax*1e3*0.6, '$t_f$', fontsize=11)
     axes[0].set_title(f'$R_б$ = {Rb_kOhm} кОм, $I_{{б1}}$ ≈ {Ib1*1e3:.2f} мА, ступінь насичення N ≈ {N:.0f}' + (' + діод Шотки' if schottky else ''))
     plt.tight_layout(); plt.show()
     t_on = t[k_on] - 0.2

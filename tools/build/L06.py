@@ -242,7 +242,7 @@ def load_line(Ek=12.0, Rk_kOhm=2.0, Ib_uA=20):
     for ib, i in zip(Ib_fam, I_ll):
         ax.plot(U_ll, i*1e3, color='#93c5fd', lw=1.3)
         if ib > 0: ax.text(15.1, i[-1]*1e3, f'{ib*1e6:.0f}', fontsize=8, va='center', color='#2563eb')
-    ax.text(15.1, I_ll[-1][-1]*1e3 + 1.3, '$I_б$, мкА', fontsize=8, color='#2563eb')
+    ax.text(15.1, I_ll[-1][-1]*1e3 + 0.7, '$I_б$, мкА', fontsize=8, color='#2563eb')
     ax.plot([0, Ek], [Ek/Rk*1e3, 0], 'k-', lw=2, label=f'навантажувальна пряма ($E_к$ = {Ek} В, $R_к$ = {Rk_kOhm} кОм)')
     ax.plot(Uq, Iq*1e3, 'ro', ms=9, label=f'робоча точка: {Uq:.2f} В, {Iq*1e3:.2f} мА')
     ax.set_xlim(0, 16.5); ax.set_ylim(0, max(20, Ek/Rk*1e3*1.05)); ax.set_xlabel('$U_{КЕ}$, В'); ax.set_ylabel('$I_к$, мА')
@@ -250,7 +250,7 @@ def load_line(Ek=12.0, Rk_kOhm=2.0, Ib_uA=20):
     plt.tight_layout(); plt.show()
     Ube = float(op['b'][0]); mode = 'НАСИЧЕННЯ' if Uq < Ube else ('ВІДСІЧКА' if Ib_uA == 0 else 'АКТИВНИЙ')
     print(f'Режим: {mode}.  U_КЕ = {Uq:.2f} В, I_к = {Iq*1e3:.2f} мА, U_БЕ = {Ube:.3f} В;  I_к/I_б = {Iq/(Ib_uA*1e-6):.0f}' if Ib_uA else f'Режим: {mode}')
-    if mode == 'НАСИЧЕННЯ': print(f'Ступінь насичення S = β·I_б/I_к.нас ≈ {165*Ib_uA*1e-6/Iq:.1f}')
+    if mode == 'НАСИЧЕННЯ': print(f'Ступінь насичення N = β·I_б/I_к.нас ≈ {165*Ib_uA*1e-6/Iq:.1f}')
 
 interact(load_line, Ek=widgets.FloatSlider(min=3, max=15, step=0.5, value=12, description='$E_к$, В', continuous_update=False),
          Rk_kOhm=widgets.FloatSlider(min=0.2, max=10, step=0.1, value=2.0, description='$R_к$, кОм', continuous_update=False),
@@ -341,7 +341,7 @@ if SCHEMDRAW_AVAILABLE:
                 d.add(elm.Dot().at((x0 + 0.6, t.base[1]))); d.add(elm.Line().endpoints((x0 + 0.6, t.base[1]), t.base))
                 d.add(elm.Resistor().endpoints((x0 + 0.6, t.base[1]), (x0 + 0.6, -1.2)).label('$R_2$', loc='bottom'))
                 d.add(elm.Resistor().endpoints(t.emitter, (t.emitter[0], -1.2)).label('$R_е$', loc='bottom'))
-                d.add(elm.Line().endpoints((x0 + 0.6, -1.2), (t.emitter[0], -1.2))); d.add(elm.Ground().at((t.emitter[0], -1.2)))
+                d.add(elm.Line().endpoints((x0 + 0.6, -1.2), (t.emitter[0], -1.2))); d.add(elm.Ground().at((t.emitter[0], -1.2))); d.add(elm.Dot().at((t.emitter[0], -1.2)))
             d.add(elm.Label().at((x0 + 4.3, top)).label('$+E_к$'))
         stage(0, 1, '1: фіксований $I_б$'); stage(7, 2, '2: колекторний ЗЗ'); stage(14, 3, '3: емітерна стабілізація')
 ''')
@@ -404,12 +404,12 @@ for Ib in [0, 10e-6, 20e-6, 30e-6, 40e-6]:
     Ic = np.where(aM < 1, (aM*Ib + M*1e-8)/(1 - aM), np.nan)          # I_к = (αM·I_б + M·I_КБО)/(1 − αM)
     axes[0].plot(U, Ic*1e3, color='#2563eb', lw=1.8)
     axes[0].text(1, (alpha0*Ib/(1 - alpha0))*1e3 + 0.2, f'{Ib*1e6:.0f} мкА', fontsize=8)
-Icb = 1e-6*M                                                          # емітер розімкнений: I_к = M·I_КБО
-axes[0].plot(U, np.where(U < BVCBO*0.9999, Icb*1e3*300, np.nan), color='#dc2626', lw=1.8, label='розімкнений емітер (×300)')
+Icb = 1e-8*M                                                          # емітер розімкнений: I_к = M·I_КБО
+axes[0].plot(U, np.where(U < BVCBO*0.9999, Icb*1e3*1e4, np.nan), color='#dc2626', lw=1.8, label='розімкнений емітер (×10 000)')
 axes[0].axvline(BVCEO, color='gray', ls='--'); axes[0].text(BVCEO + 0.5, 11, f'$U_{{КЕО.проб}}$ ≈ {BVCEO:.1f} В', fontsize=9)
 axes[0].axvline(BVCBO, color='gray', ls=':'); axes[0].text(BVCBO - 0.5, 11, f'$U_{{КБО.проб}}$ = {BVCBO:.0f} В', ha='right', fontsize=9)
-axes[0].set_ylim(0, 12); axes[0].set_xlim(0, 64); axes[0].legend(fontsize=9, loc='center left')
-axes[0].set_xlabel('$U_{КЕ}$, В'); axes[0].set_ylabel('$I_к$, мА'); axes[0].set_title('Лавинний пробій (розрахунок, β = 100, n = 4)')
+axes[0].set_ylim(0, 12); axes[0].set_xlim(0, 64); axes[0].legend(fontsize=9, loc='center')
+axes[0].set_xlabel('$U_{КЕ}$ (для розімкненого емітера — $U_{КБ}$), В'); axes[0].set_ylabel('$I_к$, мА'); axes[0].set_title('Лавинний пробій (розрахунок, β = 100, n = 4)')
 # (б) ОБР потужного транзистора (дані типу 2N3055: 15 А, 115 Вт, 60 В)
 Icmax, Pmax, Uceo, Usb = 15.0, 115.0, 60.0, 40.0
 u = np.logspace(0, np.log10(Uceo), 300)

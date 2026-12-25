@@ -159,11 +159,11 @@ def thyristor_iv(I_g_mA=0.0, U_br=400.0, a1=0.45, a2=0.75):
     ax.semilogy(U_on[on], I[on], color='#dc2626', label='відкритий стан')
     k = np.nanargmax(U)
     ax.plot(U[k], I[k], 'ko'); ax.annotate(f'$U_{{вмк}}$ ≈ {U[k]:.0f} В, $I_{{вмк}}$ ≈ {I[k]*1e6:.0f} мкА', (U[k], I[k]),
-                                          xytext=(-150, 25), textcoords='offset points', arrowprops=dict(arrowstyle='->'))
+                                          xytext=(-190, 25), textcoords='offset points', arrowprops=dict(arrowstyle='->'))
     I_H = I[on][0]
     ax.axhline(I_H, color='gray', ls=':', lw=1); ax.text(U_br*0.45, I_H*1.4, f'$I_{{утр}}$ ≈ {I_H*1e3:.2f} мА', fontsize=9)
     ax.set_xlim(-5, U_br*1.1); ax.set_ylim(1e-9, 10)
-    ax.set_xlabel('$U_{АК}$, В'); ax.set_ylabel('$I_А$, А'); ax.legend(fontsize=9, loc='lower right')
+    ax.set_xlabel('$U_{АК}$, В'); ax.set_ylabel('$I_А$, А'); ax.legend(fontsize=9, loc='upper right')
     ax.set_title(f'Пряма гілка ВАХ тиристора, $I_{{КЕ}}$ = {I_g_mA:.2f} мА (логарифмічний масштаб струму)')
     ax.grid(True, which='both', alpha=0.3)
     Ur = np.linspace(0, U_br*0.995, 400)
@@ -216,7 +216,7 @@ $$T \\approx RC\\ln\\frac{{E - U_{{відкр}}}}{{E - U_{{вмк}}}} .$$
 nb.code(r'''
 if SCHEMDRAW_AVAILABLE:
     with schemdraw.Drawing(fontsize=12, unit=2.5) as d:
-        d.add(EMF().endpoints((0, 0), (0, 3)).label('E', loc='left'))
+        d.add(EMF().endpoints((0, 0), (0, 3)).label('E', loc='top'))
         d.add(elm.Resistor().endpoints((0, 3), (3, 3)).label('R'))
         d.add(elm.Dot().at((3, 3)))
         d.add(elm.Capacitor().endpoints((3, 3), (3, 0)).label('C', loc='bottom'))
@@ -254,7 +254,7 @@ def relaxation(E=60.0, R_kOhm=20, C_uF=0.47):
         t_arr[k], uc_arr[k], i_arr[k] = k*dt, uc, i_d
     fig, axes = plt.subplots(2, 1, figsize=(11, 6), sharex=True)
     axes[0].plot(t_arr*1e3, uc_arr, color='#2563eb'); axes[0].axhline(U_bo, color='r', ls='--', lw=1)
-    axes[0].text(0, U_bo + 1, '$U_{вмк}$', color='r'); axes[0].set_ylabel('$u_C$, В')
+    axes[0].set_ylim(-1.5, U_bo + 6); axes[0].text(0, U_bo + 1, '$U_{вмк}$', color='r'); axes[0].set_ylabel('$u_C$, В')
     axes[0].set_title(f'Релаксаційний генератор: E = {E} В, R = {R_kOhm} кОм, C = {C_uF} мкФ')
     axes[1].plot(t_arr*1e3, i_arr*1e3, color='#dc2626'); axes[1].set_ylabel('струм диністора, мА'); axes[1].set_xlabel('t, мс')
     plt.tight_layout(); plt.show()
@@ -356,7 +356,7 @@ def phase_rectifier(alpha=60, load='R', L_mH=0):
     i = u_load/R if not (load == 'RL' and L_mH > 0) else (u_in - np.array(an['m']))/R
     m = t >= 0.04
     fig, axes = plt.subplots(2, 1, figsize=(11, 6.2), sharex=True)
-    axes[0].plot(t[m]*1e3, u_in[m], color='gray', lw=1, label='$u_{мережі}$')
+    axes[0].plot(t[m]*1e3, u_in[m], color='gray', lw=5, alpha=0.35, label='$u_{мережі}$')
     axes[0].plot(t[m]*1e3, u_load[m], color='#dc2626', lw=2, label='$u_{нав}$')
     axes[0].plot(t[m]*1e3, u_ak[m], color='#2563eb', lw=1, label='$u_{АК}$')
     axes[0].set_ylabel('U, В'); axes[0].legend(fontsize=9, loc='lower left')
@@ -413,7 +413,7 @@ def triac_dimmer(alpha=90):
     t = np.array(an.time); u_in = np.array(an['in']); u_t = np.array(an['a']); u_load = u_in - u_t
     m = t >= 0.04
     fig, axes = plt.subplots(1, 2, figsize=(15, 4.6), gridspec_kw={'width_ratios': [1.6, 1]})
-    axes[0].plot(t[m]*1e3, u_in[m], color='gray', lw=1, label='$u_{мережі}$')
+    axes[0].plot(t[m]*1e3, u_in[m], color='gray', lw=5, alpha=0.35, label='$u_{мережі}$')
     axes[0].plot(t[m]*1e3, u_load[m], color='#dc2626', lw=2, label='$u_{нав}$')
     axes[0].plot(t[m]*1e3, u_t[m], color='#2563eb', lw=1, label='$u_{T2-T1}$')
     axes[0].set_xlabel('t, мс'); axes[0].set_ylabel('U, В'); axes[0].legend(fontsize=9, loc='lower left')
@@ -482,13 +482,13 @@ def turn_on(I_g_mA=10, L_uH=1.0, dUdt=50.0, snubber=False):
     ax = axes[0]; ax2 = ax.twinx()
     ax.plot(t, ia, color='#dc2626', label='$i_А$'); ax2.plot(t, ua, color='#2563eb', label='$u_{АК}$')
     ax.set_xlabel('t, мкс'); ax.set_ylabel('$i_А$, А', color='#dc2626'); ax2.set_ylabel('$u_{АК}$, В', color='#2563eb')
-    ax.set_title(f'Увімкнення струмом КЕ {I_g_mA} мА, L = {L_uH} мкГн')
+    ax.set_title(f'Увімкнення струмом КЕ {I_g_mA} мА, L = {L_uH} мкГн', pad=20); ax2.grid(False)
     I_end = ia[-1]
     tg = T_G*1e6
     if I_end > 1:
         t10 = t[np.argmax(ia > 0.1*I_end)]; t90 = t[np.argmax(ia > 0.9*I_end)]
         ax.axvline(tg, color='gray', ls=':'); ax.axvline(t10, color='gray', ls=':'); ax.axvline(t90, color='gray', ls=':')
-        ax.text((tg + t10)/2, I_end*0.5, '$t_{зт}$', ha='center'); ax.text((t10 + t90)/2, I_end*0.3, '$t_{нр}$', ha='center')
+        ax.text((tg + t10)/2, 1.01, '$t_{зт}$', ha='center', va='bottom', transform=ax.get_xaxis_transform()); ax.text((t10 + t90)/2, 1.01, '$t_{нр}$', ha='center', va='bottom', transform=ax.get_xaxis_transform())
         on_txt = f't_зт = {t10 - tg:.2f} мкс, t_нр = {t90 - t10:.2f} мкс, di/dt ≈ {0.8*I_end/max(t90 - t10, 1e-3):.1f} А/мкс'
     else:
         on_txt = 'струму керування недостатньо — тиристор не ввімкнувся'

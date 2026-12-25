@@ -129,15 +129,15 @@ fig, axes = plt.subplots(5, 1, figsize=(9, 13), sharex=True)
 ax = axes[0]
 ax.semilogy(x, p, color='#dc2626', label='дірки $p(x)$'); ax.semilogy(x, n, color='#2563eb', label='електрони $n(x)$')
 ax.axhline(ni_Si, color='gray', ls=':', lw=1); ax.text(x[5], ni_Si*2, '$n_i$', color='gray')
-ax.set_ylim(1e2, 1e18); ax.set_ylabel('см$^{-3}$'); ax.legend(fontsize=9, loc='center right')
+ax.set_ylim(1e2, 1e20); ax.set_ylabel('см$^{-3}$'); ax.legend(fontsize=9, loc='center right')
 ax.set_title('Концентрації рухомих носіїв (логарифмічний масштаб)')
 ax = axes[1]
 ax.fill_between(x, j['rho']/q, 0, where=j['rho'] < 0, color='#2563eb', alpha=0.35, step='mid')
 ax.fill_between(x, j['rho']/q, 0, where=j['rho'] > 0, color='#dc2626', alpha=0.35, step='mid')
 ax.plot(x, j['rho']/q, color='k', lw=1.3)
-ax.annotate('$-qN_a$ (іони акцепторів)', xy=(-j['xp']/2, -Na*0.6), xytext=(-0.45, -Na*0.6), va='center', fontsize=8.5,
+ax.annotate('$-N_a$ (іони акцепторів)', xy=(-j['xp']/2, -Na*0.6), xytext=(-0.45, -Na*0.6), va='center', fontsize=8.5,
             arrowprops=dict(arrowstyle='->', lw=1))
-ax.text(j['xn']/2, Nd*0.5, '$+qN_d$ (іони донорів)', ha='center', fontsize=8.5)
+ax.text(j['xn']/2, Nd*0.5, '$+N_d$ (іони донорів)', ha='center', fontsize=8.5)
 ax.set_ylabel(r'$\rho/q$, см$^{-3}$'); ax.set_title('Густина об\'ємного заряду')
 ax = axes[2]
 ax.plot(x, j['E']/1e3, color='#7c3aed'); ax.fill_between(x, j['E']/1e3, 0, color='#7c3aed', alpha=0.15)
@@ -153,7 +153,7 @@ ax = axes[4]
 ax.plot(x, Ec, 'k', lw=2); ax.plot(x, Ev, 'k', lw=2)
 ax.plot(x, Ev + Eg/2 + 0.5*pT*np.log(2.66/2.86), ':', color='gray', lw=1)
 ax.axhline(0, color='r', ls='--', lw=1.5)
-ax.text(x[10], Ec[10] + 0.08, '$E_c$'); ax.text(x[10], Ev[10] + 0.08, '$E_v$'); ax.text(x[-150], 0.06, '$E_F$', color='r')
+ax.text(x[10], Ec[10] - 0.25, '$E_c$'); ax.text(x[10], Ev[10] - 0.3, '$E_v$'); ax.text(x[-150], 0.06, '$E_F$', color='r')
 ax.text(x[-150], Ev[-1] + Eg/2 + 0.06, '$E_i$', color='gray')
 ax.annotate('', xy=(x[int(len(x)*0.72)], Ec[0]), xytext=(x[int(len(x)*0.72)], Ec[-1]), arrowprops=dict(arrowstyle='<->', color='#16a34a'))
 ax.plot([x[int(len(x)*0.6)], x[-1]], [Ec[0], Ec[0]], ':', color='#16a34a', lw=1)
@@ -163,7 +163,7 @@ ax.set_xlabel('x, мкм   (p-область ← 0 → n-область)')
 for a in axes:
     a.axvline(-j['xp'], color='gray', ls=':', lw=1); a.axvline(j['xn'], color='gray', ls=':', lw=1)
     a.axvline(0, color='k', ls='--', lw=0.7)
-axes[0].text(-j['xp'], 3e17, '$-x_p$', ha='center', fontsize=9); axes[0].text(j['xn'], 3e17, '$x_n$', ha='center', fontsize=9)
+axes[0].text(-j['xp'], 3e18, '$-x_p$', ha='center', fontsize=9); axes[0].text(j['xn'], 3e18, '$x_n$', ha='center', fontsize=9)
 plt.tight_layout(); plt.show()
 ''')
 nb.md(f'''
@@ -409,7 +409,7 @@ ax.plot([0.6, 0.95], [Ec]*2, 'k', lw=2); ax.plot([0.6, 0.95], [Ec - Eg]*2, 'k', 
 ax.text(0.96, Ec, '$E_c$', va='center'); ax.text(0.96, Ec - Eg, '$E_v$', va='center'); ax.text(0.96, EF - 0.12, '$E_F$', color='r', va='center')
 ax.annotate('', xy=(0.68, 0), xytext=(0.68, Ec), arrowprops=dict(arrowstyle='<->')); ax.text(0.66, Ec/2, f'$\\chi$\n{chi} еВ', ha='right', va='center', fontsize=9)
 ax.annotate('', xy=(0.87, 0), xytext=(0.87, EF), arrowprops=dict(arrowstyle='<->')); ax.text(0.89, EF/2, f'$\\Phi_S$\n{chi+EcEF:.2f} еВ', ha='left', va='center', fontsize=9)
-ax.text(0.78, Ec - Eg - 0.5, 'n-Si, $N_d=10^{16}$', ha='center', fontsize=9)
+ax.text(0.78, Ec - Eg - 0.5, 'n-Si, $N_d=10^{16}$ см$^{-3}$', ha='center', fontsize=9)
 ax.set_xlim(0, 1.1); ax.set_ylim(-7, 0.6); ax.set_xticks([]); ax.set_ylabel('E, еВ'); ax.set_title('(а) До контакту'); ax.grid(False)
 # (б) і (в) після контакту: енергія від EF = 0
 for ax, Nd, ttl in [(axes[1], 1e16, '(б) Бар\'єр Шотки, $N_d = 10^{16}$ см$^{-3}$'),
@@ -423,7 +423,7 @@ for ax, Nd, ttl in [(axes[1], 1e16, '(б) Бар\'єр Шотки, $N_d = 10^{16
     ax.text(x[-1]*0.98, -0.13, '$E_F$', color='r', ha='right'); ax.text(x[-1]*0.98, Ec[-1] + 0.06, '$E_c$', ha='right')
     ax.text(x[-1]*0.98, Ec[-1] - Eg + 0.05, '$E_v$', ha='right')
     ax.annotate('', xy=(0.02*x[-1], Phi_M - chi), xytext=(0.02*x[-1], 0), arrowprops=dict(arrowstyle='<->', color='#dc2626'))
-    ax.text(0.04*x[-1], (Phi_M - chi)*0.55, f'$q\\varphi_B$ = {Phi_M-chi:.2f} еВ', color='#dc2626', fontsize=9)
+    ax.text(0.04*x[-1], 0.95, f'$q\\varphi_B$ = {Phi_M-chi:.2f} еВ', color='#dc2626', fontsize=9)
     if Nd < 1e18:
         ax.annotate('', xy=(0.8*x[-1], Ec[0]), xytext=(0.8*x[-1], Ec[-1]), arrowprops=dict(arrowstyle='<->', color='#16a34a'))
         ax.plot([0, 0.85*x[-1]], [Ec[0]]*2, ':', color='#16a34a', lw=1)

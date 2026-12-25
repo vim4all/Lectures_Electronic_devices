@@ -81,7 +81,7 @@ for k, (name, Eg) in enumerate(sorted(materials, key=lambda m: -m[1])):
     lg = wavelength_um(Eg)
     ax.plot([0.3, lg], [k, k], lw=6, color='#2563eb', alpha=0.7, solid_capstyle='butt')
     ax.text(lg + 0.03, k, f'{name}: $E_g$ = {Eg} еВ → $\\lambda_{{гр}}$ = {lg:.2f} мкм', va='center', fontsize=9)
-ax.set_yticks([]); ax.set_xlim(0.3, 4.4); ax.set_xlabel('λ, мкм')
+ax.set_yticks([]); ax.set_ylim(-0.5, 8.6); ax.set_xlim(0.3, 4.4); ax.set_xlabel('λ, мкм')
 ax.set_title('Спектральні діапазони фоточутливості ($h\\nu \\geq E_g$): поглинається все, що лівіше від червоної межі')
 plt.tight_layout(); plt.show()
 ''')
@@ -123,7 +123,7 @@ for R10, gamma, name, col in [(20e3, 0.7, 'GL5528 (CdS)', '#2563eb'), (50e3, 0.8
 axes[0].set_xlabel('освітленість E, лк'); axes[0].set_ylabel('R, Ом'); axes[0].set_title('Люкс-омні характеристики')
 axes[0].legend(fontsize=9); axes[0].grid(True, which='both', alpha=0.3)
 for lab, x in [('сутінки', 10), ('кімната', 300), ('похмурий день', 3000)]:
-    axes[0].axvline(x, color='gray', ls=':', lw=1); axes[0].text(x*1.1, 3e2, lab, rotation=90, fontsize=8, color='gray')
+    axes[0].axvline(x, color='gray', ls=':', lw=1); axes[0].set_ylim(5, 3e6); axes[0].text(x*1.1, 6, lab, rotation=90, fontsize=8, color='gray')
 # інерційність: відгук на світловий імпульс
 t = np.linspace(0, 400, 2000)    # мс
 tau_on, tau_off = 20, 60
@@ -145,16 +145,17 @@ nb.md(f'''
 nb.code(r'''
 if SCHEMDRAW_AVAILABLE:
     with schemdraw.Drawing(fontsize=12, unit=2.5) as d:
-        d.add(elm.Line().endpoints((0, 6), (6, 6))); d.add(elm.Label().at((0, 6.4)).label('+5 В'))
+        d.add(elm.Label().at((0, 6.4)).label('+5 В'))
         d.add(elm.Resistor().endpoints((0, 6), (0, 3)).label('$R_1$', loc='bottom'))
         d.add(elm.Dot().at((0, 3)))
         d.add(elm.Photoresistor().endpoints((0, 3), (0, 0)).label('GL5528', loc='bottom'))
         d.add(elm.Resistor().endpoints((0, 3), (2.6, 3)).label('$R_б$ 10 кОм'))
         q1 = d.add(elm.BjtNpn(circle=True).anchor('base').at((2.6, 3)).label('VT1\n2N3904', loc='right'))
+        d.add(elm.Line().endpoints((0, 6), (q1.collector[0], 6)))
         d.add(elm.Line().at(q1.emitter).toy(0))
         d.add(elm.LED().endpoints((q1.collector[0], 5.0), q1.collector).label('HL1', loc='bottom'))
         d.add(elm.Resistor().endpoints((q1.collector[0], 6), (q1.collector[0], 5.0)).label('330 Ом', loc='bottom'))
-        d.add(elm.Line().endpoints((0, 0), (q1.emitter[0], 0))); d.add(elm.Ground().at((0, 0)))
+        d.add(elm.Line().endpoints((0, 0), (q1.emitter[0], 0))); d.add(elm.Dot().at((0, 0))); d.add(elm.Ground().at((0, 0)))
 ''')
 nb.code(r'''
 def twilight_switch(R1_kOhm=47):
@@ -235,8 +236,9 @@ for P_uW, col in [(0, 'k'), (20, '#2563eb'), (50, '#16a34a'), (100, '#f59e0b'), 
     ax.plot(U, I*1e6, color=col, label=f'$P_{{опт}}$ = {P_uW} мкВт')
 ax.axhline(0, color='k', lw=0.6); ax.axvline(0, color='k', lw=0.6)
 ax.set_ylim(-140, 60); ax.set_xlabel('U, В'); ax.set_ylabel('I, мкА')
-ax.text(-4.8, -20, 'III квадрант:\nфотодіодний режим\n(струм ∝ освітленості)', fontsize=9, color='#1e40af')
-ax.text(0.05, -135, 'IV квадрант:\nфотогальванічний\n(генератор)', fontsize=9, color='#991b1b')
+ax.text(-4.8, -55, 'III квадрант:\nфотодіодний режим\n(струм ∝ освітленості)', fontsize=9, color='#1e40af')
+ax.annotate('IV квадрант:\nфотогальванічний\n(генератор)', xy=(0.2, -75), xytext=(-1.7, -110), fontsize=9, color='#991b1b',
+            arrowprops=dict(arrowstyle='->', color='#991b1b'))
 ax.set_title('Сімейство ВАХ фотодіода'); ax.legend(fontsize=9, loc='upper left')
 plt.tight_layout(); plt.show()
 ''')
@@ -255,11 +257,11 @@ def solar_cell(G=1000, Rs_mOhm=5, Rsh=20, T=25):
     U, I = np.array(an.sweep), np.array(an.branches['vl'])          # струм у навантаження (позитивний)
     m = I >= 0; U, I = U[m], I[m]; P = U*I
     k = np.argmax(P); Uoc, Isc = U[-1], I[0]
-    fig, ax = plt.subplots(figsize=(10, 5)); ax2 = ax.twinx()
+    fig, ax = plt.subplots(figsize=(10, 5)); ax2 = ax.twinx(); ax2.grid(False)
     ax.plot(U, I, color='#2563eb', label='I(U)'); ax2.plot(U, P, color='#dc2626', label='P(U)')
     ax.plot(U[k], I[k], 'ko'); ax2.plot(U[k], P[k], 'ro')
     ax.fill_between([0, U[k]], 0, I[k], color='#bfdbfe', alpha=0.5)
-    ax.annotate(f'MPP: {U[k]:.3f} В, {I[k]:.2f} А, {P[k]:.2f} Вт', (U[k], I[k]), xytext=(-220, -60), textcoords='offset points',
+    ax.annotate(f'MPP: {U[k]:.3f} В, {I[k]:.2f} А, {P[k]:.2f} Вт', (U[k], I[k]), xytext=(0.36, 0.12), textcoords='axes fraction',
                 arrowprops=dict(arrowstyle='->'))
     ax.set_xlabel('U, В'); ax.set_ylabel('I, А', color='#2563eb'); ax2.set_ylabel('P, Вт', color='#dc2626')
     ax.set_xlim(0, 0.75); ax.set_ylim(0, 10); ax2.set_ylim(0, 6)
@@ -355,12 +357,12 @@ for model, lab, lam_nm, col in leds:
     print(f'{lab:28s}: U_пр(10 мА) = {U10:.2f} В;  hc/(qλ) = {1.24/(lam_nm*1e-3):.2f} В')
     lam = np.linspace(380, 950, 600)
     axes[1].plot(lam, np.exp(-((lam - lam_nm)/(0.025*lam_nm))**2), color=col)
-axes[0].set_xlim(0.8, 3.4); axes[0].set_ylim(0, 30); axes[0].set_xlabel('$U_{пр}$, В'); axes[0].set_ylabel('$I_{пр}$, мА')
+axes[0].set_xlim(0.8, 4.2); axes[0].set_ylim(0, 30); axes[0].set_xlabel('$U_{пр}$, В'); axes[0].set_ylabel('$I_{пр}$, мА')
 axes[0].set_title('ВАХ світлодіодів (ngspice)'); axes[0].legend(fontsize=9)
 lam = np.linspace(380, 950, 600)
 white = 0.9*np.exp(-((lam - 450)/12)**2) + 0.75*np.exp(-((lam - 570)/55)**2)
 axes[1].plot(lam, white, color='gray', ls='--', label='білий (синій + люмінофор)')
-axes[1].set_xlabel('λ, нм'); axes[1].set_ylabel('відносна інтенсивність'); axes[1].set_title('Спектри випромінювання'); axes[1].legend(fontsize=9)
+axes[1].set_xlabel('λ, нм'); axes[1].set_ylabel('відносна інтенсивність'); axes[1].set_title('Спектри випромінювання'); axes[1].set_ylim(-0.05, 1.25); axes[1].legend(fontsize=9, loc='upper right')
 plt.tight_layout(); plt.show()
 ''')
 nb.md(nb.box('fact', '', r'''

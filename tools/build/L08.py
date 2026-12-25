@@ -72,10 +72,10 @@ if SCHEMDRAW_AVAILABLE:
     with schemdraw.Drawing(fontsize=11, unit=2) as d:
         for x0, E, name in [(0, JFetNch, 'n-канал'), (6, JFetPch, 'p-канал')]:
             t = d.add(E(circle=True).at((x0, 0)).theta(0).reverse())
-            d.add(elm.Label().at((t.drain[0] + 0.35, t.drain[1])).label('С'))
-            d.add(elm.Label().at((t.source[0] + 0.35, t.source[1])).label('В'))
-            d.add(elm.Line().at(t.gate).left(1.0)); d.add(elm.Label().at((t.gate[0] - 1.35, t.gate[1])).label('З'))
-            d.add(elm.Label().at((t.drain[0] + 0.2, t.drain[1] - 2.9)).label(f'VT ({name})'))
+            d.add(elm.Label().theta(0).at((t.drain[0] + 0.35, t.drain[1])).label('С'))
+            d.add(elm.Label().theta(0).at((t.source[0] + 0.35, t.source[1])).label('В'))
+            d.add(elm.Line().at(t.gate).left(1.0)); d.add(elm.Label().theta(0).at((t.gate[0] - 1.35, t.gate[1])).label('З'))
+            d.add(elm.Label().theta(0).at((t.drain[0] + 0.2, t.drain[1] - 2.9)).label(f'VT ({name})'))
 ''')
 
 # ---------------------------------------------------------------- 2. Принцип дії
@@ -120,7 +120,7 @@ for ax, (Ugs, Uds, ttl) in zip(axes.flat, cases):
     ax.text(-0.03, 0, 'В', ha='right', va='center', fontsize=12, fontweight='bold'); ax.text(1.03, 0, 'С', va='center', fontsize=12, fontweight='bold')
     ax.text(0.5, 0, 'n-канал', ha='center', va='center', fontsize=10, color='#1e3a8a')
     ax.set_xlim(-0.08, 1.08); ax.set_ylim(-a_um - 0.45, a_um + 0.45); ax.set_title(ttl, fontsize=11); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
-axes[0, 0].text(0.02, -0.6, 'жовте — ОПЗ (збіднена область)', fontsize=8.5)
+axes[0, 0].text(0.02, -0.42, 'жовте — ОПЗ (збіднена область)', fontsize=8.5)
 plt.suptitle(f'Переріз каналу JFET (розрахунок): $U_{{ЗВ.відс}}$ ≈ {U_ots:.2f} В', y=1.0)
 plt.tight_layout(); plt.show()
 ''')
@@ -167,7 +167,7 @@ c['Vds'].dc_value = 10; an = c.simulator().dc(Vgs=slice(-3.5, 0, 0.005))
 Ug, Id = np.array(an.sweep), -np.array(an.branches['vds'])
 Idss = Id[-1]; Uots = Ug[np.argmax(Id > 1e-6)]
 kn = np.array([(0, 0)] + sorted(knees)); axes[0].plot(kn[:, 0], kn[:, 1]*1e3, 'r--', lw=1.3, label='межа омічної області й насичення')
-axes[0].set_xlabel('$U_{СВ}$, В'); axes[0].set_ylabel('$I_С$, мА'); axes[0].set_xlim(0, 16.5); axes[0].legend(fontsize=9, loc='upper left')
+axes[0].set_xlabel('$U_{СВ}$, В'); axes[0].set_ylabel('$I_С$, мА'); axes[0].set_xlim(0, 16.5); axes[0].set_ylim(-0.4, 10.5); axes[0].legend(fontsize=9, loc='upper left')
 axes[0].set_title('Вихідні характеристики ($U_{ЗВ}$ — параметр)')
 axes[1].plot(Ug, Id*1e3, color='#16a34a', lw=2.5, label='ngspice, $U_{СВ}$ = 10 В')
 axes[1].plot(Ug, Idss*(1 - Ug/Uots)**2*(Ug > Uots)*1e3, 'k:', lw=1.5, label='рівняння Шоклі ($I_{С.поч}$, $U_{ЗВ.відс}$)')
@@ -177,8 +177,8 @@ beta_m, Vto_m, RS_m = 3.05e-3, -3.21, 184.0
 I_rs = [brentq(lambda I: I - beta_m*max(u - I*RS_m - Vto_m, 0)**2, 0, 0.05) if u > Vto_m else 0 for u in Ug]
 axes[1].plot(Ug, np.array(I_rs)*1e3, '--', color='#b45309', lw=1.3, label='Шоклі з опором витоку $R_S$ = 184 Ом')
 axes[1].axvline(Uots, color='gray', ls='--', lw=1); axes[1].text(Uots + 0.05, Idss*0.8e3, f'$U_{{ЗВ.відс}}$ ≈ {Uots:.2f} В', fontsize=9)
-axes[1].axhline(Idss*1e3, color='gray', ls=':', lw=1); axes[1].text(-3.4, Idss*1e3*1.02, f'$I_{{С.поч}}$ = {Idss*1e3:.2f} мА', fontsize=9)
-axes[1].set_xlabel('$U_{ЗВ}$, В'); axes[1].set_ylabel('$I_С$, мА'); axes[1].set_title('Передавальна характеристика'); axes[1].legend(fontsize=9, loc='center left')
+axes[1].axhline(Idss*1e3, color='gray', ls=':', lw=1); axes[1].text(-3.1, Idss*1e3*1.02, f'$I_{{С.поч}}$ = {Idss*1e3:.2f} мА', fontsize=9)
+axes[1].set_xlabel('$U_{ЗВ}$, В'); axes[1].set_ylabel('$I_С$, мА'); axes[1].set_ylim(-0.4, 10); axes[1].set_title('Передавальна характеристика'); axes[1].legend(fontsize=9, loc='center left')
 plt.tight_layout(); plt.show()
 print(f'BF245B: I_С.поч = {Idss*1e3:.2f} мА (паспорт 6–15 мА), U_ЗВ.відс ≈ {Uots:.2f} В (паспорт −0,25 … −8 В)')
 print('Модель містить об\'ємні опори витоку й стоку (RS = 184 Ом, RD = 258 Ом): спад I_С·RS зменшує ефективну напругу затвор–канал,')

@@ -165,7 +165,7 @@ def forward_effects(recombination=True, high_injection=True, series_R=True):
     ax.annotate('дифузія (n = 1)', xy=(0.5, 1e-14*np.exp(0.5/phi_T())), xytext=(0.52, 1e-10), fontsize=9,
                 arrowprops=dict(arrowstyle='->'))
     if high_injection:
-        ax.annotate('високий рівень\nінжекції', xy=(0.74, 1.2e-2), xytext=(0.72, 1e-5), color='#b45309', fontsize=9,
+        ax.annotate('високий рівень\nінжекції', xy=(0.74, 1.2e-2), xytext=(0.72, 1e-7), color='#b45309', fontsize=9,
                     arrowprops=dict(arrowstyle='->', color='#b45309'))
     if series_R:
         ax.annotate('опір бази $R_s$', xy=(1.05, 0.33), xytext=(0.9, 5e-3), color='#16a34a', fontsize=9,
@@ -212,7 +212,7 @@ W = np.sqrt(2*eps*(phik + Ur)/(q*Nd))
 Igen = q*ni*W*S/(2*tau)
 UBR = 61.6; M = 1/(1 - (Ur/UBR)**4); M[Ur >= UBR*0.9995] = np.nan
 fig, ax = plt.subplots(figsize=(9, 5))
-ax.semilogy(Ur, np.full_like(Ur, Is), 'k--', lw=1.3, label=f'$I_S$ (Шоклі) = {Is:.1e} А')
+ax.semilogy(Ur, np.full_like(Ur, Is), 'k--', lw=1.3, label=f'$I_S$ (Шоклі) = {Is*1e14:.1f}$\\cdot10^{{-14}}$ А')
 ax.semilogy(Ur, Igen, color='#7c3aed', lw=1.5, ls=':', label='струм генерації в ОПЗ $\\propto\\sqrt{\\varphi_к+|U|}$')
 ax.semilogy(Ur, (Is + Igen)*M, color='#dc2626', lw=2.5, label='повний струм з лавинним множенням')
 ax.axvline(UBR, color='gray', ls=':'); ax.text(UBR - 0.5, 1e-12, '$U_{проб}$', ha='right', color='gray')
@@ -249,12 +249,11 @@ curves = {T: diode_dc('D1N4148', 0.0, 1.0, 0.002, T=T, include='diodes') for T i
 
 def temp_plot(I_mA=1.0, log_scale=True):
     fig, ax = plt.subplots(figsize=(9, 5))
-    cmap = plt.get_cmap('coolwarm')
     Uop = []
     for k, T in enumerate(TEMPS):
         U, I = curves[T]
-        col = cmap(k/(len(TEMPS) - 1))
-        (ax.semilogy if log_scale else ax.plot)(U, I*1e3 if not log_scale else I, color=col, label=f'{T:+d} °C')
+        col = ['#1d4ed8', '#0891b2', '#16a34a', '#f59e0b', '#dc2626'][k]
+        (ax.semilogy if log_scale else ax.plot)(U, I*1e3 if not log_scale else I, color=col, label=f'{T:+d} °C' if T else '0 °C')
         Uop.append(np.interp(np.log(I_mA*1e-3), np.log(np.clip(I, 1e-18, None)), U))
     y = I_mA*1e-3 if log_scale else I_mA
     ax.axhline(y, color='gray', ls=':', lw=1)
@@ -495,7 +494,7 @@ if SCHEMDRAW_AVAILABLE:
         d.add(elm.BatteryCell().endpoints((6.5, 0), (8.5, 0)).label('$U_0$', loc='bottom')); terms(4, 8.5)
         d.add(elm.Label().at((6.25, 2.2)).label('(б)'))
         # (в) кусково-лінійна
-        d.add(elm.Diode().endpoints((10, 0), (12.5, 0)))
+        d.add(elm.Diode().endpoints((10, 0), (12.5, 0)).label('ідеальний', loc='bottom'))
         d.add(elm.BatteryCell().endpoints((12.5, 0), (14.5, 0)).label('$U_0$', loc='bottom'))
         d.add(elm.Resistor().endpoints((14.5, 0), (17, 0)).label('$r_д$', loc='bottom')); terms(10, 17)
         d.add(elm.Label().at((13.5, 2.2)).label('(в)'))
@@ -529,7 +528,7 @@ def load_line(E=5.0, R_ohm=470):
     ax.plot(u, (E - u)/R_ohm*1e3, 'k--', lw=1.3, label='навантажувальна пряма $I = (E - U)/R$')
     ax.plot(Ud, Id*1e3, 'ro', ms=8, label=f'робоча точка: {Ud:.3f} В, {Id*1e3:.2f} мА')
     ax.set_xlim(0, min(max(E, 1.2), 1.2)); ax.set_ylim(0, max(E/R_ohm*1e3*1.1, 1))
-    ax.set_xlabel('U, В'); ax.set_ylabel('I, мА'); ax.legend(fontsize=9, loc='upper left')
+    ax.set_xlabel('U, В'); ax.set_ylabel('I, мА'); ax.legend(fontsize=9, loc='center right')
     ax.set_title(f'E = {E} В, R = {R_ohm} Ом')
     plt.tight_layout(); plt.show()
     print(f'Точно (ngspice):             U = {Ud:.3f} В,  I = {Id*1e3:.3f} мА')

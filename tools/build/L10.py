@@ -163,7 +163,7 @@ def mos_switch(Rg=22.0):
     slope = np.gradient(uq, qg); flat = (np.abs(slope) < 0.05) & (uq > 2) & (uq < 11)      # горизонтальна ділянка
     if flat.any():
         Up = np.median(uq[flat]); axes[2].axhline(Up, color='gray', ls=':')
-        axes[2].text(qg.max()*0.45, Up - 1.0, f'плато на виводі ≈ {Up:.1f} В', fontsize=10)
+        axes[2].text(qg.max()*0.05, Up + 0.7, f'плато на виводі ≈ {Up:.1f} В', fontsize=10)
     axes[2].plot(qg, ug_in[on], color='#2563eb', lw=1.2, ls=':', label='внутрішній затвор')
     axes[2].legend(loc='upper left', fontsize=9)
     axes[2].set_xlabel('$Q_З$, нКл'); axes[2].set_ylabel('$U_{ЗВ}$, В'); axes[2].set_title('Характеристика заряду затвора')
@@ -196,7 +196,7 @@ nb.md(r'''
 У потужних МДН-транзисторах струм тече **вертикально** — від витоку на верхній поверхні крізь кристал до стоку на нижній. У структурі **VDMOS** (vertical double-diffused MOS) на $n^+$-підкладці вирощено слабко легований **дрейфовий шар** $n^-$, у ньому подвійною дифузією сформовано p-області («тіло», body) і $n^+$-витоки. Канал утворюється на поверхні p-області під затвором, його довжина (≈1 мкм) задається різницею глибин двох дифузій. Кристал складається з десятків тисяч паралельних комірок, тому ширина каналу $W$ — метри.
 
 - **Напругу пробою** визначає товщина й легування дрейфового шару.
-- **Опір увімкненого стану** $R_{DS(on)}$ складається з опорів каналу, області JFET між сусідніми p-областями, дрейфового шару й підкладки. У високовольтних приладах переважає дрейфовий шар: $R_{on}S \propto U_{проб}^{2{,}5}$ («кремнієва межа»). Тому кремнієві МДН-транзистори понад 600–900 В неефективні. Структури **Superjunction** (CoolMOS) з чергуванням p- і n-стовпчиків обходять цю межу.
+- **Опір увімкненого стану** $R_{DS(on)}$ складається з опорів каналу, області JFET між сусідніми p-областями, дрейфового шару й підкладки. У високовольтних приладах переважає дрейфовий шар: $R_{on}S \propto U_{проб}^{2{,}5}$ («кремнієва межа»; у спрощеному розрахунку зі сталим критичним полем $E_c$, як на рисунку нижче, показник дорівнює 2, а 2,5 дає залежність $E_c$ від легування). Тому кремнієві МДН-транзистори понад 600–900 В неефективні. Структури **Superjunction** (CoolMOS) з чергуванням p- і n-стовпчиків обходять цю межу.
 - **Внутрішній діод** (body diode) — p-n перехід «тіло–дрейфовий шар»: p-область з'єднана з витоком, тому діод увімкнений антипаралельно каналу (анод — витік, катод — стік). Він проводить струм у зворотному напрямку, що корисно в мостових схемах. Але в нього великий заряд відновлення.
 - **ТКС $R_{DS(on)}$ додатний** (зменшується рухливість): гарячіший транзистор бере менше струму, тож паралельне з'єднання МДН-транзисторів стійке. Вторинного пробою немає, ОБР ширша, ніж у БТ.
 ''')
@@ -206,7 +206,7 @@ fig, axes = plt.subplots(1, 2, figsize=(15, 5.4), gridspec_kw=dict(width_ratios=
 ax = axes[0]
 R = lambda x, y, w, h, fc, **kw: ax.add_patch(patches.Rectangle((x, y), w, h, fc=fc, ec='k', lw=1, **kw))
 R(0, 0, 10, 0.9, '#1e40af'); ax.text(5, 0.4, '$n^+$ підкладка', ha='center', color='white')
-R(0, 0.9, 10, 3.2, '#bfdbfe'); ax.text(5, 1.8, '$n^-$ дрейфовий шар', ha='center')
+R(0, 0.9, 10, 3.2, '#bfdbfe'); ax.text(7.5, 1.8, '$n^-$ дрейфовий шар', ha='center')
 for x0 in [0, 6.4]:
     R(x0, 3.0, 3.6, 1.1, '#fca5a5'); ax.text(x0 + 1.8, 3.2, 'p (тіло)', ha='center', fontsize=9)
 for x0 in [2.0, 6.9]:
@@ -222,7 +222,7 @@ ax.annotate('', xy=(4.2, 3.9), xytext=(3.2, 3.9), arrowprops=dict(arrowstyle='->
 ax.annotate('', xy=(5, 1.0), xytext=(5, 3.8), arrowprops=dict(arrowstyle='->', color='#16a34a', lw=2.5))
 ax.text(5.2, 2.6, 'потік\nелектронів', color='#15803d', fontsize=9)
 ax.text(3.45, 3.47, 'канал', color='#1d4ed8', fontsize=8.5)
-ax.plot([1.2, 1.2], [3.0, 2.2], 'k', lw=1); ax.text(0.2, 2.3, 'внутрішній\nдіод p–$n^-$', fontsize=8.5)
+ax.plot([1.6, 1.6], [3.0, 2.2], 'k', lw=1); ax.text(0.2, 2.3, 'внутрішній\nдіод p–$n^-$', fontsize=8.5)
 ax.set_xlim(-0.2, 10.2); ax.set_ylim(-0.7, 5.3); ax.axis('off'); ax.set_title('(а) Комірка вертикального VDMOS-транзистора')
 ax = axes[1]
 U = np.logspace(1.5, 4, 100)
@@ -230,7 +230,7 @@ for name, eps_r, mu, Ec, col in [('Si', 11.7, 1350, 3e5, '#2563eb'), ('4H-SiC', 
     Ron = 4*U**2/(eps_r*eps0*1e-2*mu*Ec**3)            # Ом·см²
     ax.loglog(U, Ron*1e3, color=col, lw=2.5, label=name)
 ax.set_xlabel('напруга пробою, В'); ax.set_ylabel('$R_{on}\\cdot S$, мОм·см²'); ax.grid(True, which='both', alpha=0.3)
-ax.set_title('(б) Теоретична межа уніполярних ключів'); ax.legend()
+ax.set_title('(б) Теоретична межа уніполярних ключів ($E_c$ = const)'); ax.legend()
 plt.tight_layout(); plt.show()
 ''')
 nb.md(r'''
@@ -288,11 +288,11 @@ def dc_family(libname, sub, Ug_list, Umax=10):
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 for ug, U, I in dc_family('igbt', 'irg4bc20u_IR', [7, 8, 9, 10, 15]):
     axes[0].plot(U, I, lw=2, label=f'$U_{{ЗЕ}}$ = {ug} В')
-axes[0].set_xlim(0, 6); axes[0].set_ylim(0, 30); axes[0].set_xlabel('$U_{КЕ}$, В'); axes[0].set_ylabel('$I_К$, А'); axes[0].legend(fontsize=9)
+axes[0].set_xlim(0, 6); axes[0].set_ylim(0, 30); axes[0].set_xlabel('$U_{КЕ}$, В'); axes[0].set_ylabel('$I_К$, А'); axes[0].legend(fontsize=9, loc='center left')
 axes[0].set_title('IGBT IRG4BC20U'); axes[0].axvline(0.9, color='gray', ls=':'); axes[0].text(0.95, 27, 'поріг ≈ 0,7–1 В\n(прямий перехід колектора)', color='gray', fontsize=9)
 for ug, U, I in dc_family('mosfet', 'irf540_IR', [4.5, 5, 5.5, 6, 10]):
     axes[1].plot(U, I, lw=2, label=f'$U_{{ЗВ}}$ = {ug} В')
-axes[1].set_xlim(0, 6); axes[1].set_ylim(0, 30); axes[1].set_xlabel('$U_{СВ}$, В'); axes[1].set_ylabel('$I_С$, А'); axes[1].legend(fontsize=9)
+axes[1].set_xlim(0, 6); axes[1].set_ylim(0, 30); axes[1].set_xlabel('$U_{СВ}$, В'); axes[1].set_ylabel('$I_С$, А'); axes[1].legend(fontsize=9, loc='lower right', ncol=2)
 axes[1].set_title('МДН-транзистор IRF540')
 plt.tight_layout(); plt.show()
 c = Circuit('vsat'); c.include(lib('igbt')); c.I('c', c.gnd, 'c', 6.5); c.V('g', 'g', c.gnd, 15); c.X(1, 'irg4bc20u_IR', 'c', 'g', c.gnd)
@@ -347,8 +347,8 @@ nb.md(r'''
 ''')
 nb.code(r'''
 fig, ax = plt.subplots(figsize=(9, 5.5))
-regions = [('Si МДН', 1e4, 5e6, 20, 900, '#2563eb', (3e4, 40)), ('IGBT', 1e3, 6e4, 600, 6500, '#dc2626', (5e3, 3000)),
-           ('SiC МДН', 2e4, 5e5, 650, 3300, '#16a34a', (1e5, 2000)), ('GaN HEMT', 1e5, 1e7, 40, 650, '#7c3aed', (1.5e6, 300)),
+regions = [('Si МДН', 1e5, 5e6, 20, 900, '#2563eb', (7e5, 28)), ('IGBT', 5e3, 5e4, 600, 6500, '#dc2626', (1.6e4, 4500)),
+           ('SiC МДН', 5e4, 5e5, 650, 3300, '#16a34a', (1.6e5, 2000)), ('GaN HEMT', 1e5, 1e7, 40, 650, '#7c3aed', (1.5e6, 300)),
            ('Тиристори', 1, 1e3, 800, 10000, '#f59e0b', (30, 3000))]
 for name, f0, f1, u0, u1, col, (xl, yl) in regions:
     ax.add_patch(patches.Rectangle((f0, u0), f1 - f0, u1 - u0, fc=col, alpha=0.18, ec=col, lw=2))

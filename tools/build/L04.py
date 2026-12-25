@@ -154,7 +154,7 @@ def rectifier(scheme='мостовий', C_uF=1000, R_load=100):
     fig, axes = plt.subplots(2, 1, figsize=(10, 6.2), sharex=True)
     axes[0].plot(t, u2, color='gray', lw=1, label='$u_2$ (обмотка)')
     axes[0].plot(t, uo, color='#dc2626', lw=2, label='$u_{вих}$ (навантаження)')
-    axes[0].set_ylabel('U, В'); axes[0].legend(fontsize=9, loc='lower right'); axes[0].set_title(f'{scheme} випрямляч, C = {C_uF} мкФ, $R_н$ = {R_load} Ом')
+    axes[0].set_ylabel('U, В'); axes[0].legend(fontsize=9, loc='lower right'); axes[0].set_title(f'{scheme.capitalize()} випрямляч, C = {C_uF} мкФ, $R_н$ = {R_load} Ом')
     axes[1].plot(t, -i_w, color='#2563eb', lw=1.5, label='струм обмотки (= струм діодів)')
     axes[1].plot(t, uo/R_load, color='#dc2626', lw=1.5, label='струм навантаження')
     axes[1].set_ylabel('I, А'); axes[1].set_xlabel('t, мс'); axes[1].legend(fontsize=9, loc='upper right')
@@ -346,7 +346,7 @@ rz = (U[k1] - U[k2])/(0.1 - 0.01)
 ax.annotate(f'$U_{{ст}}$ ≈ {-U[np.argmin(abs(I + 0.045))]:.2f} В при 45 мА', xy=(U[np.argmin(abs(I + 0.045))], -45), xytext=(-4.8, -110),
             arrowprops=dict(arrowstyle='->'))
 ax.axhspan(-160, -5, xmin=0, xmax=0.15, color='#ede9fe', alpha=0.8)
-ax.text(-6.1, -150, 'робоча ділянка', fontsize=9, color='#5b21b6')
+ax.text(-6.45, -100, 'робоча\nділянка', fontsize=9, color='#5b21b6')
 ax.text(-1.9, 60, 'пряма гілка —\nяк у звичайного діода →', fontsize=9)
 ax.set_title('ВАХ стабілітрона 1N4734A (ngspice)')
 plt.tight_layout(); plt.show()
@@ -358,7 +358,7 @@ nb.md(f'''
 nb.code(r'''
 if SCHEMDRAW_AVAILABLE:
     with schemdraw.Drawing(fontsize=12, unit=2.5) as d:
-        d.add(EMF().endpoints((0, 0), (0, 3)).label('E', loc='left'))
+        d.add(EMF().endpoints((0, 0), (0, 3)).label('E', loc='top'))
         d.add(elm.Resistor().endpoints((0, 3), (3, 3)).label('$R_б$'))
         d.add(elm.Dot().at((3, 3)))
         d.add(elm.Zener().endpoints((3, 0), (3, 3)).label('VD1\n1N4734A', loc='bottom'))   # анод — внизу, катод — до «+»
@@ -387,7 +387,7 @@ def zener_reg(Rb=100, R_load=470, E_nom=12.0):
     axes[0].axvline(E_nom, color='gray', ls='--', lw=1); axes[0].set_xlabel('E, В'); axes[0].set_ylabel('$U_{вих}$, В')
     axes[0].set_title('Стабілізація при зміні вхідної напруги'); axes[0].legend(fontsize=9); axes[0].set_ylim(0, 10)
     axes[1].plot(E, Iz*1e3, color='#dc2626'); axes[1].axhline(5, color='gray', ls=':', lw=1)
-    axes[1].axhline(1000/5.6, color='r', ls='--', lw=1); axes[1].text(0.5, 1000/5.6 + 5, '$I_{ст.max}$ = P/U = 178 мА', fontsize=8, color='r')
+    axes[1].axhline(1000/5.6, color='r', ls='--', lw=1); axes[1].text(0.5, 1000/5.6 + 5, '$I_{ст.max}$ = P/U ≈ 179 мА', fontsize=8, color='r')
     axes[1].text(0.5, 8, '$I_{ст.min}$ ≈ 5 мА', fontsize=8, color='gray')
     axes[1].set_xlabel('E, В'); axes[1].set_ylabel('$I_{ст}$, мА'); axes[1].set_title('Струм стабілітрона'); axes[1].set_ylim(-5, 200)
     axes[2].plot(Uo_n/Rn_list*1e3, Uo_n, color='#16a34a')
@@ -492,7 +492,7 @@ def tunnel_osc(U_bias=0.18):
     axes[1].plot(v, I_td(v)*1e3, color='gray', lw=1.5, label='ВАХ діода')
     axes[1].plot(va[m], ia[m]*1e3, color='#dc2626', lw=1.2, label='траєкторія (u, i) — граничний цикл')
     axes[1].plot(U_bias, I_td(np.array(U_bias))*1e3, 'ko', label='робоча точка')
-    axes[1].set_xlabel('u, В'); axes[1].set_ylabel('i, мА'); axes[1].set_xlim(-0.1, 0.55); axes[1].set_ylim(min(-2, ia[m].min()*1e3 - 1), max(8, ia[m].max()*1e3 + 1)); axes[1].legend(fontsize=9, loc='upper right')
+    axes[1].set_xlabel('u, В'); axes[1].set_ylabel('i, мА'); axes[1].set_xlim(-0.1, 0.55); axes[1].set_ylim(min(-2, ia[m].min()*1e3 - 1), max(8, ia[m].max()*1e3 + 5)); axes[1].legend(fontsize=9, loc='upper left')
     axes[1].set_title('Фазова площина')
     plt.tight_layout(); plt.show()
     x = va[m] - va[m].mean(); zc = np.where(np.diff(np.sign(x)) > 0)[0]

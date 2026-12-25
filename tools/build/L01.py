@@ -264,7 +264,7 @@ EF_p = kT*np.log(Nv/N)
 Ei = Eg/2 + kT/2*np.log(Nv/Nc)
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharey=True)
 for ax, typ in zip(axes, ['n', 'p']):
-    ax.axhline(Eg, color='k', lw=2.5); ax.axhline(0, color='k', lw=2.5)
+    ax.plot([0, 10], [Eg, Eg], color='k', lw=2.5); ax.plot([0, 10], [0, 0], color='k', lw=2.5)
     ax.fill_between([0, 10], Eg, Eg + 0.35, color='#fee2e2'); ax.fill_between([0, 10], -0.35, 0, color='#bfdbfe')
     ax.plot([0, 10], [Ei, Ei], ':', color='gray'); ax.text(10.1, Ei, '$E_i$', va='center', color='gray')
     ax.text(10.1, Eg, '$E_c$', va='center'); ax.text(10.1, 0, '$E_v$', va='center')
@@ -288,7 +288,7 @@ for ax, typ in zip(axes, ['n', 'p']):
             ax.plot(x + 0.2, -0.12, 'o', mfc='white', mec='k', ms=5)
         ax.plot([0, 10], [EF_p, EF_p], 'r--', lw=1.8); ax.text(10.1, EF_p, '$E_F$', color='r', va='center')
         ax.annotate('акцепторні рівні $E_a$ ($E_a-E_v$ = 0,045 еВ),\nмайже всі іонізовані (−)', xy=(3.0, Ea + 0.02),
-                    xytext=(0.4, 0.42), fontsize=9, color='#dc2626', arrowprops=dict(arrowstyle='->', color='#dc2626'))
+                    xytext=(0.4, 0.33), fontsize=9, color='#dc2626', arrowprops=dict(arrowstyle='->', color='#dc2626'))
         ax.annotate('', xy=(9.0, 0), xytext=(9.0, EF_p), arrowprops=dict(arrowstyle='<->'))
         ax.text(9.15, EF_p/2, f'{EF_p:.3f} еВ', va='center', fontsize=9)
         ax.set_title('Si p-типу, $N_a = 10^{16}$ см$^{-3}$')
@@ -449,7 +449,7 @@ def n_of_T(Nd_exp=15.0, material='Si'):
     ax.text((T[i_fr] + (T[i_in] if i_in > 0 else T[-1]))/2, Nd*1e-3, 'домішкова\nобласть', ha='center', fontsize=8.5)
     if i_in > 0: ax.text((T[i_in] + T[-1])/2, Nd*1e-3, 'власна\nпровідність', ha='center', fontsize=8.5)
     ax.set_ylim(Nd*1e-6, max(n.max(), Nd)*20); ax.set_xlabel('T, К'); ax.set_ylabel('концентрація, см$^{-3}$')
-    ax.set_title(f'{material}: $N_d$ = {Nd:.0e} см$^{{-3}}$'); ax.legend(fontsize=8, loc='lower right')
+    ax.set_title(f'{material}: $N_d = 10^{{{Nd_exp:g}}}$ см$^{{-3}}$'); ax.legend(fontsize=8, loc='lower right')
     ax = axes[1]
     Ei = Eg/2 + kB_eV*T/2*np.log(MATERIALS[material]['Nv']/MATERIALS[material]['Nc'])
     ax.plot(T, Eg, 'k', label='$E_c$'); ax.plot(T, 0*T, 'k', label='$E_v$')
