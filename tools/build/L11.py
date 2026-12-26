@@ -499,9 +499,9 @@ def turn_on(I_g_mA=10, L_uH=1.0, dUdt=50.0, snubber=False):
                          fall_time=1e-6, pulse_width=1, period=2)
     c.R('n', 'e', 'a', 100)
     if snubber:
-        c.R('sn', 'a', 'sn', 47); c.C('sn', 'sn', c.gnd, 0.1e-6)
+        c.R('sn', 'a', 'sn', 22); c.C('sn', 'sn', c.gnd, 0.47e-6)
     c.X('1', 'SCRdv', 'a', 'gnc', c.gnd); c.R('gnc', 'gnc', c.gnd, 1e9)
-    an = c.simulator().transient(step_time=t_r/400, end_time=1e-6 + 3*t_r, max_time=t_r/200)
+    an = c.simulator().transient(step_time=t_r/400, end_time=1e-6 + max(3*t_r, 0.45e-3 if snubber else 0), max_time=t_r/200)
     t2 = np.array(an.time)*1e6; ue = np.array(an['e']); ua2 = np.array(an['a'])
     axes[1].plot(t2, ue, color='gray', lw=1, label='прикладена напруга')
     axes[1].plot(t2, ua2, color='#2563eb', lw=2, label='$u_{АК}$')
@@ -515,10 +515,10 @@ interact(turn_on,
          I_g_mA=widgets.SelectionSlider(options=[1, 3, 5, 10, 20, 50], value=10, description='$I_{КЕ}$, мА', continuous_update=False),
          L_uH=widgets.SelectionSlider(options=[0, 1, 5, 20, 50], value=1, description='L, мкГн', continuous_update=False),
          dUdt=widgets.SelectionSlider(options=[5, 10, 20, 50, 100, 200], value=50, description='dU/dt, В/мкс', continuous_update=False),
-         snubber=widgets.Checkbox(value=False, description='RC-снабер 47 Ом / 0,1 мкФ'));
+         snubber=widgets.Checkbox(value=False, description='RC-снабер 22 Ом / 0,47 мкФ'));
 ''')
 nb.md(r'''
-Збільшення струму керування скорочує час затримки — тому на практиці подають «форсований» імпульс у кілька разів більший за $I_{GT}$. Індуктивність у колі обмежує $di/dt$. Критична $dU/dt$ моделі — кілька десятків В/мкс (визначається ємністю J2 і опором КЕ–катод); у потужних приладах завдяки шунтуванню катода вона досягає сотень–тисяч В/мкс.
+Збільшення струму керування скорочує час затримки — тому на практиці подають «форсований» імпульс у кілька разів більший за $I_{GT}$. Індуктивність у колі обмежує $di/dt$. Критична $dU/dt$ моделі — між 10 і 20 В/мкс (визначається ємністю J2 і опором КЕ–катод); зі снабером 22 Ом / 0,47 мкФ модель витримує фронт джерела 50 В/мкс, але за 100 В/мкс знову вмикається; у потужних приладах завдяки шунтуванню катода вона досягає сотень–тисяч В/мкс.
 ''')
 nb.md(f'''
 {nb.section('⚙️ PySpice: вимкнення і час відновлення керованості', 'spice-turnoff', 3)}
