@@ -9,6 +9,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_Electronic_devices/releases/latest)
+[![Відеолекції](https://img.shields.io/badge/Відеолекції-13-FF0000?logo=youtube&logoColor=white)](https://vim4all.github.io/video/devices/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25606473.svg)](https://doi.org/10.5281/zenodo.25606473)
 [![Check notebooks](https://github.com/vim4all/Lectures_Electronic_devices/actions/workflows/notebooks.yml/badge.svg)](https://github.com/vim4all/Lectures_Electronic_devices/actions/workflows/notebooks.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -27,6 +28,8 @@
 >
 > **Inside:** band diagrams and device models, schematics drawn with SchemDraw, interactive plots, SPICE simulation of real parts (1N4148, 2N3904, BF245B, 2N7000, IRF540, IGBT) in PySpice + ngspice, lab works done by SPICE simulation, and a Ukrainian–English glossary of terms.
 >
+> **Video:** [13 video lectures](https://vim4all.github.io/video/devices/) in Ukrainian, with chapters.
+>
 > Open any notebook in your browser with the **Binder** or **Colab** badge above (nothing to install), or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_Electronic_devices/releases/latest). The notebooks are free to reuse under [CC BY 4.0](LICENSE).
 
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
@@ -39,6 +42,7 @@
 
 Кожна лекція — окремий Jupyter-зошит, який можна відкрити й виконати незалежно від інших.
 
+- 🎬 **[Відеолекції](https://vim4all.github.io/video/devices/)**: 13 відео з розділами, посилання є і в таблиці змісту нижче
 - 📖 **Теорія** з формулами, зонними діаграмами та фізичними моделями приладів
 - 🔌 **Схеми**, побудовані кодом у [SchemDraw](https://schemdraw.readthedocs.io/) з умовними позначеннями за ДСТУ
 - 🔬 **Інтерактивні графіки**: змінюйте параметри повзунками й одразу бачте результат
