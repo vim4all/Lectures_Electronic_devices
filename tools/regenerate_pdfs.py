@@ -41,7 +41,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COURSE = 'Електронні прилади та мікроелектроніка'
 AUTHOR = 'Пахалюк Богдан Петрович'
-UNIVERSITY = 'Національний університет «Чернігівська політехніка»'
 LATEX_PACKAGES = ['fvextra', 'xurl', 'mdframed', 'fancyhdr', 'polyglossia']
 FONTS = ['DejaVu Serif', 'DejaVu Sans', 'DejaVu Sans Mono']
 
@@ -175,7 +174,6 @@ def title_page(src, kind_label):
 {items}\end{{itemize}}
 \end{{minipage}}\par\vfill
 Викладач: доктор філософії {AUTHOR}\par\vspace{{4pt}}
-{UNIVERSITY}\par\vspace{{4pt}}
 {{\small {latex_escape(of.group(1)) if of else ''}}}
 \end{{titlepage}}
 \tableofcontents
@@ -275,7 +273,7 @@ def lab_header(title):
 \fancyfoot[C]{{\small\thepage}}
 \setcounter{{secnumdepth}}{{0}}
 \begin{{center}}{{\Large\bfseries {latex_escape(title)}}}\par\vspace{{4pt}}
-{{\small {COURSE} · {UNIVERSITY}}}\end{{center}}
+{{\small {COURSE}}}\end{{center}}
 '''
 
 
