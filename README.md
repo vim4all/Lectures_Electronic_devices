@@ -4,8 +4,6 @@
 
 **Інтерактивний конспект лекцій і лабораторні роботи українською мовою**
 
-Національний університет «Чернігівська політехніка»
-
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Electronic_devices/HEAD)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Electronic_devices)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_Electronic_devices/releases/latest)
@@ -22,7 +20,7 @@
 ---
 
 > [!NOTE]
-> **🇬🇧 In English: Electronic Devices and Microelectronics.** 13 interactive lectures and 4 lab works on semiconductor devices, in Jupyter notebooks, taught in Ukrainian at Chernihiv Polytechnic National University by Bohdan Pakhaliuk, PhD.
+> **🇬🇧 In English: Electronic Devices and Microelectronics.** 13 interactive lectures and 4 lab works on semiconductor devices, in Jupyter notebooks, taught in Ukrainian by Bohdan Pakhaliuk, PhD.
 >
 > **Topics:** semiconductor physics, the p-n junction, diodes and Zener diodes, bipolar transistors, JFETs and MOSFETs, power MOSFETs and IGBTs, thyristors, optoelectronic devices, CCDs, thermistors and varistors.
 >
@@ -304,7 +302,7 @@ tools/regenerate_pdfs.py   експорт зошитів у PDF
 
 Курс заархівовано в [Zenodo](https://doi.org/10.5281/zenodo.25606473) з DOI, тож на нього можна посилатися в статтях, методичних матеріалах і робочих програмах. DOI 10.5281/zenodo.25606473 завжди веде на найновішу версію.
 
-> Пахалюк Б. П. Електронні прилади та мікроелектроніка : інтерактивний конспект лекцій і лабораторні роботи. Чернігів : НУ «Чернігівська політехніка», 2026. Zenodo. DOI: [10.5281/zenodo.25606473](https://doi.org/10.5281/zenodo.25606473)
+> Пахалюк Б. П. Електронні прилади та мікроелектроніка : інтерактивний конспект лекцій і лабораторні роботи. 2026. Zenodo. DOI: [10.5281/zenodo.25606473](https://doi.org/10.5281/zenodo.25606473)
 
 **In English:**
 
@@ -336,6 +334,6 @@ tools/regenerate_pdfs.py   експорт зошитів у PDF
 
 <div align="center">
 
-*Конспект підготовлено: [Пахалюк Богдан Петрович](https://vim4all.github.io), НУ «Чернігівська політехніка»*
+*Конспект підготовлено: [Пахалюк Богдан Петрович](https://vim4all.github.io)*
 
 </div>
