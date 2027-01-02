@@ -521,7 +521,7 @@ def load_line(E=5.0, R_ohm=470):
     op = c.simulator().operating_point()
     Ud = float(op['a'][0]); Id = (E - Ud)/R_ohm
     I_b = max(E - 0.7, 0)/R_ohm
-    I_c = max(E - 0.6, 0)/(R_ohm + 5)
+    I_c = max(E - 0.6, 0)/(R_ohm + 8)
     fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.plot(U_iv, I_iv*1e3, color='#2563eb', label='ВАХ 1N4148 (ngspice)')
     u = np.linspace(0, E, 50)
@@ -533,7 +533,7 @@ def load_line(E=5.0, R_ohm=470):
     plt.tight_layout(); plt.show()
     print(f'Точно (ngspice):             U = {Ud:.3f} В,  I = {Id*1e3:.3f} мА')
     print(f'Модель (б) U0 = 0,7 В:        I = {I_b*1e3:.3f} мА  (похибка {100*(I_b - Id)/Id:+.1f} %)')
-    print(f'Модель (в) U0 = 0,6 В, rд = 5 Ом: I = {I_c*1e3:.3f} мА  (похибка {100*(I_c - Id)/Id:+.1f} %)')
+    print(f'Модель (в) U0 = 0,6 В, rд = 8 Ом: I = {I_c*1e3:.3f} мА  (похибка {100*(I_c - Id)/Id:+.1f} %)')
     print(f'Диференціальний опір у робочій точці: rд = n·φT/I ≈ {1.92*phi_T()/Id:.2f} Ом (n = 1,92 для моделі 1N4148)')
 
 interact(load_line, E=widgets.FloatSlider(min=0.8, max=15, step=0.1, value=5, description='E, В', continuous_update=False),
